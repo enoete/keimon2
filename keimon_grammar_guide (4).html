@@ -1,0 +1,2053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Keimon's Grammar Adventure 🌟</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Quicksand:wght@400;600;700&display=swap');
+
+:root {
+  --rose:    #FF6B9D;
+  --coral:   #FF8C69;
+  --gold:    #FFD166;
+  --lime:    #06D6A0;
+  --sky:     #118AB2;
+  --navy:    #073B4C;
+  --lilac:   #C77DFF;
+  --mint:    #80FFDB;
+  --cream:   #FFFDF5;
+  --white:   #FFFFFF;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Quicksand',sans-serif;
+  background:var(--cream);
+  color:var(--navy);
+  overflow-x:hidden;
+}
+
+/* ========= FLOATING LETTERS BG ========= */
+.bg-letters{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;overflow:hidden;
+}
+.bg-letter{
+  position:absolute;
+  font-family:'Baloo 2',cursive;
+  font-size:clamp(2rem,5vw,5rem);
+  font-weight:800;
+  opacity:0.04;
+  animation:floatUp linear infinite;
+  color:var(--navy);
+}
+@keyframes floatUp{
+  0%{transform:translateY(110vh) rotate(-10deg);}
+  100%{transform:translateY(-20vh) rotate(10deg);}
+}
+
+/* ========= HERO ========= */
+.hero{
+  position:relative;z-index:1;
+  background:linear-gradient(135deg,#FF6B9D,#FF8C69,#FFD166);
+  padding:60px 20px 40px;
+  text-align:center;
+  overflow:hidden;
+}
+.hero::after{
+  content:'';position:absolute;bottom:-2px;left:0;right:0;height:40px;
+  background:var(--cream);
+  clip-path:ellipse(55% 100% at 50% 100%);
+}
+.hero-emoji{font-size:3.5rem;display:block;animation:bounce 2s ease-in-out infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);};}
+.hero h1{
+  font-family:'Baloo 2',cursive;
+  font-size:clamp(2rem,6vw,3.8rem);
+  color:white;
+  text-shadow:3px 3px 0 rgba(0,0,0,0.15);
+  margin:10px 0 8px;
+}
+.hero p{color:rgba(255,255,255,0.92);font-size:1.1rem;font-weight:700;}
+
+/* ========= NAV ========= */
+.nav-wrap{
+  position:sticky;top:0;z-index:100;
+  background:white;
+  box-shadow:0 4px 20px rgba(0,0,0,0.08);
+  padding:12px 10px;
+  display:flex;gap:8px;flex-wrap:wrap;justify-content:center;
+}
+.nav-btn{
+  background:#f0f0f0;color:var(--navy);
+  border:none;border-radius:25px;
+  padding:8px 16px;
+  font-family:'Quicksand',sans-serif;font-weight:700;font-size:0.82rem;
+  cursor:pointer;transition:all 0.2s;white-space:nowrap;
+}
+.nav-btn:hover{transform:translateY(-2px);background:var(--gold);}
+.nav-btn.active{background:var(--rose);color:white;}
+
+/* ========= SECTIONS ========= */
+.section{
+  display:none;
+  max-width:920px;margin:0 auto;
+  padding:30px 20px 60px;
+  position:relative;z-index:1;
+  animation:fadeIn 0.4s ease;
+}
+.section.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+/* ========= CARDS ========= */
+.card{
+  background:white;border-radius:22px;
+  padding:26px;margin-bottom:24px;
+  box-shadow:0 6px 30px rgba(0,0,0,0.07);
+  border-top:5px solid var(--rose);
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;top:-30px;right:-30px;
+  width:100px;height:100px;border-radius:50%;
+  background:var(--gold);opacity:0.12;
+}
+.card.lime{border-top-color:var(--lime);}
+.card.sky{border-top-color:var(--sky);}
+.card.lilac{border-top-color:var(--lilac);}
+.card.gold{border-top-color:var(--gold);}
+.card.coral{border-top-color:var(--coral);}
+.card.mint{border-top-color:var(--mint); border-top-width:5px;}
+
+.card h2{
+  font-family:'Baloo 2',cursive;font-size:1.55rem;
+  margin-bottom:14px;display:flex;align-items:center;gap:10px;
+}
+.card p{line-height:1.85;margin-bottom:12px;font-size:0.97rem;}
+.card p:last-child{margin-bottom:0;}
+
+/* ========= SECTION TITLE ========= */
+.sec-title{
+  font-family:'Baloo 2',cursive;font-size:2rem;
+  text-align:center;margin-bottom:22px;
+  background:linear-gradient(135deg,var(--rose),var(--lilac));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* ========= CHARACTER BUBBLE ========= */
+.bubble{
+  display:flex;gap:14px;align-items:flex-start;
+  background:#fafafa;border-radius:18px;padding:18px;margin:14px 0;
+  box-shadow:0 3px 12px rgba(0,0,0,0.06);
+}
+.av{
+  width:56px;height:56px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.7rem;border:3px solid white;
+  box-shadow:0 3px 10px rgba(0,0,0,0.12);
+}
+.bname{font-weight:800;font-size:0.78rem;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:5px;}
+.btext p{font-size:0.93rem;line-height:1.75;}
+
+/* ========= HIGHLIGHT BOX ========= */
+.hbox{
+  border-radius:14px;padding:18px 20px;margin:14px 0;
+  font-size:0.93rem;line-height:1.8;font-weight:600;
+  border-left:5px solid var(--gold);
+  background:linear-gradient(135deg,#FFF9E6,#FFFDF5);
+}
+.hbox.lime{border-left-color:var(--lime);background:linear-gradient(135deg,#E6FFF7,#F5FFFC);}
+.hbox.sky{border-left-color:var(--sky);background:linear-gradient(135deg,#E6F4FF,#F0F8FF);}
+.hbox.rose{border-left-color:var(--rose);background:linear-gradient(135deg,#FFE8F2,#FFF5FA);}
+.hbox.lilac{border-left-color:var(--lilac);background:linear-gradient(135deg,#F4E6FF,#FAF0FF);}
+.hbox.coral{border-left-color:var(--coral);background:linear-gradient(135deg,#FFF0EA,#FFF8F5);}
+
+/* ========= TABLE ========= */
+.dtable{width:100%;border-collapse:collapse;border-radius:14px;overflow:hidden;box-shadow:0 3px 15px rgba(0,0,0,0.07);margin:14px 0;}
+.dtable th{background:var(--sky);color:white;padding:13px 14px;font-family:'Baloo 2',cursive;font-size:1rem;text-align:left;}
+.dtable th:first-child{background:var(--rose);}
+.dtable td{padding:11px 14px;border-bottom:1px solid #f0f0f0;font-size:0.9rem;line-height:1.6;}
+.dtable tr:nth-child(even) td{background:#fafafa;}
+.dtable tr:last-child td{border-bottom:none;}
+.dtable td:first-child{font-weight:800;}
+
+/* ========= ANIMATED HIERARCHY ========= */
+.hierarchy{display:flex;flex-direction:column;align-items:center;gap:0;margin:20px 0;}
+.hier-box{
+  padding:16px 40px;border-radius:14px;font-family:'Baloo 2',cursive;
+  font-size:1.1rem;color:white;text-align:center;width:80%;max-width:380px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.12);
+  transform:translateX(-80px);opacity:0;
+  transition:all 0.5s ease;cursor:default;
+}
+.hier-box.visible{transform:translateX(0);opacity:1;}
+.hier-arrow{font-size:1.8rem;color:#ccc;margin:4px 0;opacity:0;transition:opacity 0.4s ease 0.3s;}
+.hier-arrow.visible{opacity:1;}
+.h1b{background:linear-gradient(135deg,var(--rose),var(--coral));}
+.h2b{background:linear-gradient(135deg,var(--coral),var(--gold));color:var(--navy);}
+.h3b{background:linear-gradient(135deg,var(--lime),var(--sky));}
+.h4b{background:linear-gradient(135deg,var(--sky),var(--lilac));}
+
+/* ========= WORD CLASS GRID ========= */
+.wc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin:14px 0;}
+.wc-card{
+  background:white;border-radius:16px;padding:18px 14px;text-align:center;
+  box-shadow:0 4px 14px rgba(0,0,0,0.07);cursor:pointer;
+  transition:transform 0.2s,box-shadow 0.2s;
+  border-bottom:4px solid transparent;
+}
+.wc-card:hover{transform:translateY(-5px);box-shadow:0 8px 25px rgba(0,0,0,0.12);}
+.wc-card .wc-icon{font-size:2.2rem;margin-bottom:8px;}
+.wc-card h4{font-family:'Baloo 2',cursive;font-size:1rem;margin-bottom:4px;}
+.wc-card p{font-size:0.78rem;color:#666;line-height:1.5;}
+
+/* ========= SORTING GAME ========= */
+.sort-game{background:white;border-radius:20px;padding:24px;box-shadow:0 6px 25px rgba(0,0,0,0.07);}
+.sort-words{display:flex;flex-wrap:wrap;gap:10px;min-height:60px;padding:14px;border:2px dashed #ddd;border-radius:12px;margin-bottom:16px;}
+.sort-word{
+  background:var(--gold);color:var(--navy);
+  padding:8px 16px;border-radius:20px;
+  font-weight:700;font-size:0.9rem;cursor:grab;box-shadow:0 2px 6px rgba(0,0,0,0.1);
+  transition:all 0.2s;user-select:none;
+  animation:popIn 0.3s ease;
+}
+@keyframes popIn{from{transform:scale(0);}to{transform:scale(1);}}
+.sort-word:hover{transform:scale(1.06) translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,0.15);}
+.sort-word:active{cursor:grabbing;}
+.sort-word.placed{cursor:grab;}
+.sort-word.wrong-place{background:var(--coral);color:white;animation:shake 0.4s;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+.sort-bins{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.sort-bin{
+  border-radius:14px;padding:14px;min-height:80px;
+  border:2px dashed #ccc;text-align:center;transition:border-color 0.2s,background 0.2s;
+  transition:border-color 0.2s,background 0.2s;
+}
+.sort-bin.active-target{border-color:var(--sky);background:#f0f8ff;}
+.sort-bin h4{font-family:'Baloo 2',cursive;font-size:1rem;margin-bottom:8px;}
+.sort-bin .placed-words{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;}
+
+/* ========= SENTENCE BUILDER ========= */
+.sb-sentence{
+  min-height:56px;background:#f8f8f8;border-radius:12px;
+  padding:10px 14px;margin-bottom:14px;
+  border:2px dashed #ddd;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  font-size:1rem;font-weight:600;
+}
+.sb-slot{
+  background:white;border:2px dashed #ccc;border-radius:8px;
+  min-width:80px;padding:6px 12px;text-align:center;
+  font-size:0.88rem;color:#aaa;transition:all 0.2s;
+}
+.sb-slot.filled{border-color:var(--lime);color:var(--navy);background:#edfff6;}
+.sb-slot.wrong{border-color:var(--coral);background:#fff0f0;animation:shake 0.4s;}
+.sb-piece{
+  background:var(--lilac);color:white;
+  padding:7px 14px;border-radius:20px;
+  font-weight:700;font-size:0.88rem;cursor:pointer;
+  transition:all 0.2s;
+}
+.sb-piece:hover{transform:scale(1.06);background:var(--sky);}
+.sb-piece.used{opacity:0.35;cursor:not-allowed;pointer-events:none;}
+.sb-pieces{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+
+/* ========= FLIP CARDS ========= */
+.flip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;margin:14px 0;}
+.flip-card{perspective:1000px;height:140px;cursor:pointer;}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform 0.6s;transform-style:preserve-3d;}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg);}
+.flip-front,.flip-back{
+  position:absolute;width:100%;height:100%;backface-visibility:hidden;
+  border-radius:16px;display:flex;align-items:center;justify-content:center;
+  padding:14px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,0.09);
+}
+.flip-front{
+  background:linear-gradient(135deg,var(--rose),var(--lilac));
+  color:white;font-family:'Baloo 2',cursive;font-size:1rem;
+  flex-direction:column;gap:8px;
+}
+.flip-front .fi{font-size:1.8rem;}
+.flip-back{
+  background:white;transform:rotateY(180deg);
+  border:3px solid var(--lime);font-size:0.82rem;
+  line-height:1.5;color:var(--navy);font-weight:600;
+}
+
+/* ========= PHRASE DIAGRAM ========= */
+.phrase-demo{
+  background:linear-gradient(135deg,var(--navy),#0d5c73);
+  border-radius:18px;padding:24px;margin:14px 0;color:white;
+  font-family:'Baloo 2',cursive;
+}
+.pd-sentence{font-size:1.3rem;text-align:center;margin-bottom:20px;letter-spacing:1px;}
+.pd-bracket{
+  display:inline-block;padding:4px 10px;border-radius:6px;margin:3px;
+  font-size:0.88rem;cursor:pointer;transition:all 0.2s;
+  border:2px solid transparent;
+}
+.pd-bracket:hover{transform:scale(1.05);}
+.pd-np{background:rgba(255,107,157,0.3);border-color:var(--rose);}
+.pd-vp{background:rgba(6,214,160,0.3);border-color:var(--lime);}
+.pd-det{background:rgba(255,209,102,0.3);border-color:var(--gold);}
+.pd-n{background:rgba(199,125,255,0.3);border-color:var(--lilac);}
+.pd-v{background:rgba(17,138,178,0.3);border-color:var(--sky);}
+.pd-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;justify-content:center;}
+.pd-leg-item{font-size:0.78rem;padding:4px 10px;border-radius:10px;}
+.pd-tooltip{
+  display:none;position:absolute;background:rgba(0,0,0,0.85);color:white;
+  padding:6px 12px;border-radius:8px;font-size:0.78rem;white-space:nowrap;
+  z-index:200;pointer-events:none;
+}
+
+/* ========= PRESCRIPTIVE VS DESCRIPTIVE ANIMATOR ========= */
+.pvd{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0;}
+.pvd-side{border-radius:16px;padding:20px;text-align:center;}
+.pvd-side h3{font-family:'Baloo 2',cursive;font-size:1.1rem;margin-bottom:10px;}
+.pvd-side p{font-size:0.85rem;line-height:1.7;}
+.pvd-badge{
+  display:inline-block;padding:4px 14px;border-radius:20px;
+  font-size:0.75rem;font-weight:800;margin-bottom:8px;
+  text-transform:uppercase;letter-spacing:1px;
+}
+
+/* ========= QUIZ ========= */
+.quiz-wrap{background:white;border-radius:22px;padding:28px;box-shadow:0 6px 30px rgba(0,0,0,0.07);}
+.quiz-h{font-family:'Baloo 2',cursive;font-size:1.9rem;text-align:center;margin-bottom:6px;
+  background:linear-gradient(135deg,var(--rose),var(--sky));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.quiz-sub{text-align:center;color:#888;margin-bottom:24px;font-size:0.92rem;}
+.prog-wrap{background:#f0f0f0;border-radius:10px;height:11px;margin-bottom:22px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--rose),var(--lilac));border-radius:10px;transition:width 0.5s;}
+.qb{background:#FAFAFA;border-radius:16px;padding:22px;margin-bottom:18px;border:2px solid transparent;transition:border-color 0.3s;}
+.qb.correct{border-color:var(--lime);background:#f0fff8;}
+.qb.incorrect{border-color:var(--coral);background:#fff5f2;}
+.qnum{font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:var(--lilac);margin-bottom:8px;}
+.qtext{font-size:0.98rem;font-weight:700;margin-bottom:16px;line-height:1.6;}
+.mc-opts{display:flex;flex-direction:column;gap:9px;}
+.mco{
+  background:white;border:2px solid #e0e0e0;border-radius:10px;
+  padding:11px 15px;text-align:left;
+  font-family:'Quicksand',sans-serif;font-size:0.92rem;font-weight:600;
+  cursor:pointer;transition:all 0.2s;
+}
+.mco:hover:not([disabled]){border-color:var(--sky);background:#f0f8ff;transform:translateX(4px);}
+.mco.sc{border-color:var(--lime);background:#edfff2;color:#1a7a35;}
+.mco.sw{border-color:var(--coral);background:#fff0f0;color:#c0392b;}
+.mco.show-c{border-color:var(--lime);background:#edfff2;}
+.mco[disabled]{cursor:not-allowed;opacity:0.72;}
+.tf-opts{display:flex;gap:12px;}
+.tfo{flex:1;padding:14px;border-radius:12px;border:3px solid #e0e0e0;
+  font-family:'Baloo 2',cursive;font-size:1.05rem;cursor:pointer;
+  transition:all 0.2s;background:white;}
+.tfo.tc:hover:not([disabled]){border-color:var(--lime);}
+.tfo.fc:hover:not([disabled]){border-color:var(--coral);}
+.tfo.sc{border-color:var(--lime)!important;background:#edfff2!important;}
+.tfo.sw{border-color:var(--coral)!important;background:#fff0f0!important;}
+.tfo[disabled]{cursor:not-allowed;}
+.match-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.match-col h4{font-weight:800;font-size:0.82rem;text-transform:uppercase;letter-spacing:1px;color:var(--sky);margin-bottom:8px;}
+.mi{
+  background:white;border:2px solid #e0e0e0;border-radius:10px;
+  padding:9px 13px;margin-bottom:7px;cursor:pointer;
+  font-size:0.88rem;font-weight:600;transition:all 0.2s;user-select:none;
+}
+.mi:hover{border-color:var(--sky);background:#f0f8ff;}
+.mi.sel-l{border-color:var(--sky);background:#e8f0ff;}
+.mi.matched{border-color:var(--lime);background:#edfff2;cursor:default;}
+.mi.wrong{border-color:var(--coral);background:#fff0f0;animation:shake 0.4s;}
+.fill-sel{
+  background:white;border:2px solid var(--sky);border-radius:7px;
+  padding:4px 9px;font-family:'Quicksand',sans-serif;
+  font-size:0.88rem;font-weight:700;color:var(--navy);cursor:pointer;margin:0 4px;
+}
+.fill-sel.c{border-color:var(--lime);background:#edfff2;}
+.fill-sel.w{border-color:var(--coral);background:#fff0f0;}
+.qfb{display:none;margin-top:12px;padding:11px 15px;border-radius:10px;font-size:0.88rem;font-weight:700;line-height:1.6;}
+.qfb.c{display:block;background:#edfff2;color:#1a7a35;border-left:4px solid var(--lime);}
+.qfb.w{display:block;background:#fff0f0;color:#c0392b;border-left:4px solid var(--coral);}
+.sub-btn{
+  display:block;width:100%;padding:17px;
+  background:linear-gradient(135deg,var(--rose),var(--lilac));
+  color:white;border:none;border-radius:14px;
+  font-family:'Baloo 2',cursive;font-size:1.35rem;
+  cursor:pointer;transition:all 0.2s;margin-top:18px;
+}
+.sub-btn:hover{transform:scale(1.02);filter:brightness(1.08);}
+.score-board{
+  display:none;background:linear-gradient(135deg,var(--sky),var(--lilac));
+  border-radius:20px;padding:40px;text-align:center;color:white;margin-top:18px;
+}
+.score-board h2{font-family:'Baloo 2',cursive;font-size:2.2rem;margin-bottom:8px;}
+.score-num{font-family:'Baloo 2',cursive;font-size:5rem;line-height:1;}
+.score-msg{font-size:1.1rem;font-weight:700;margin-top:12px;}
+.retry-btn{
+  margin-top:18px;padding:13px 38px;background:white;
+  color:var(--lilac);border:none;border-radius:28px;
+  font-family:'Baloo 2',cursive;font-size:1.1rem;cursor:pointer;transition:all 0.2s;
+}
+.retry-btn:hover{transform:scale(1.05);}
+
+/* ========= MISC ========= */
+.funfact{
+  background:linear-gradient(135deg,#FFD16620,#FFD16640);
+  border:2px solid var(--gold);border-radius:14px;
+  padding:14px 18px;margin:12px 0;font-size:0.9rem;line-height:1.75;
+}
+.funfact::before{content:"💡 ";}
+.tag{
+  display:inline-block;background:var(--rose);color:white;
+  border-radius:18px;padding:2px 11px;font-size:0.73rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;
+}
+.tag.lime{background:var(--lime);color:var(--navy);}
+.tag.sky{background:var(--sky);}
+.tag.lilac{background:var(--lilac);}
+.tag.gold{background:var(--gold);color:var(--navy);}
+.eg{
+  background:var(--navy);color:var(--gold);
+  border-radius:10px;padding:10px 16px;margin:8px 0;
+  font-family:monospace;font-size:0.9rem;line-height:1.8;
+}
+.noun-types{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px;margin:12px 0;}
+.nt{background:white;border-radius:14px;padding:16px;box-shadow:0 3px 12px rgba(0,0,0,0.06);border-top:4px solid var(--rose);transition:transform 0.2s;}
+.nt:hover{transform:translateY(-4px);}
+.nt h4{font-family:'Baloo 2',cursive;font-size:0.95rem;margin-bottom:6px;}
+.nt p{font-size:0.8rem;color:#555;line-height:1.55;}
+
+@media(max-width:600px){
+  .pvd,.match-wrap,.sort-bins,.tf-opts{grid-template-columns:1fr;flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- Floating background letters -->
+<div class="bg-letters" id="bgLetters"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-emoji">📚</span>
+  <h1>Teacher Keimon's Grammar Adventure!</h1>
+  <p>English Structure — OLL 132 | Made with love for you 💛</p>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <button class="nav-btn active" onclick="show('intro')">🏠 Welcome</button>
+  <button class="nav-btn" onclick="show('grammar')">📖 Grammar Basics</button>
+  <button class="nav-btn" onclick="show('hierarchy')">🏗️ The Hierarchy</button>
+  <button class="nav-btn" onclick="show('wordclasses')">🎨 Word Classes</button>
+  <button class="nav-btn" onclick="show('nouns')">🏷️ Nouns</button>
+  <button class="nav-btn" onclick="show('adjectives')">✨ Adjectives</button>
+  <button class="nav-btn" onclick="show('adverbs')">⚡ Adverbs</button>
+  <button class="nav-btn" onclick="show('minor')">🔗 Minor Classes</button>
+  <button class="nav-btn" onclick="show('pronouns')">👤 Pronouns</button>
+  <button class="nav-btn" onclick="show('phrases')">🧩 Phrases</button>
+  <button class="nav-btn" onclick="show('quiz')">🎯 Big Quiz!</button>
+</div>
+
+<!-- ===================== WELCOME ===================== -->
+<div id="intro" class="section active">
+  <div class="sec-title">Welcome Back, Teacher Keimon! 👑</div>
+
+  <div class="card">
+    <h2>📖 Your Grammar Journey Starts Now!</h2>
+    <p>Teacher Keimon — you made Adiaha cry tears of joy, you made Oma Lu proud, and now we're back with a whole NEW adventure! This time we're exploring the beautiful world of <strong>English Grammar</strong> — the invisible rules that make language work.</p>
+    <p>Remember how you taught your little ones the rules of the classroom — <em>raise your hand before speaking, line up at the door, share the crayons</em>? Well, grammar is just the classroom rules for LANGUAGE! And just like your students eventually follow the rules naturally, so will you with grammar! 🌟</p>
+
+    <div class="bubble">
+      <div class="av" style="background:var(--gold);">👑</div>
+      <div>
+        <div class="bname" style="color:#b8860b;">Adiaha says...</div>
+        <div class="btext"><p>"Teacher Keimon, you already KNOW grammar — you've been speaking and teaching with it your whole life! This course just gives names to things you already do naturally. Like how Oma Lu makes the BEST soup without ever measuring — she just knows. NOW she's getting the recipe written down!" 😄</p></div>
+      </div>
+    </div>
+
+    <div class="hbox">
+      📚 <strong>What's in This Guide:</strong><br><br>
+      ✅ Types of Grammar (Prescriptive vs Descriptive)<br>
+      ✅ The Grammatical Hierarchy (Words → Phrases → Clauses → Sentences)<br>
+      ✅ 8 Word Classes and how to identify them<br>
+      ✅ Deep dives: Nouns, Adjectives, Adverbs, Pronouns<br>
+      ✅ Minor Word Classes (Prepositions, Conjunctions, Interjections)<br>
+      ✅ English Phrases (NP, VP, AdjP, AdvP, PP)<br>
+      ✅ Interactive sorting games, sentence builders, and a BIG quiz!
+    </div>
+  </div>
+</div>
+
+<!-- ===================== GRAMMAR BASICS ===================== -->
+<div id="grammar" class="section">
+  <div class="sec-title">📖 Grammar Basics</div>
+
+  <div class="card">
+    <h2>🏫 What IS Grammar?</h2>
+    <p>Grammar is the <strong>set of structural rules</strong> governing how clauses, phrases, and words are put together in a language. Think of it like the school timetable — it doesn't create the lessons, but it organises when and how everything happens!</p>
+    <p>In linguistics, grammar covers:</p>
+    <div class="hbox">
+      🔤 <strong>Morphology</strong> — the structure & form of words (e.g. walk → walked → walking)<br>
+      🔀 <strong>Syntax</strong> — how words are combined into sentences<br>
+      💬 Also viewed as the internalized linguistic system every speaker has in their head!
+    </div>
+  </div>
+
+  <div class="card lime">
+    <h2>⚖️ Two Types of Grammar — The Doctor vs. The Journalist</h2>
+
+    <div class="pvd">
+      <div class="pvd-side" style="background:linear-gradient(135deg,#FFE8F2,#FFF5FA);">
+        <div class="pvd-badge" style="background:var(--rose);color:white;">Prescriptive</div>
+        <h3 style="color:var(--rose);">👨‍⚕️ The Doctor</h3>
+        <p>Focuses on how language <strong>SHOULD</strong> be used. Like a doctor's prescription — tells you what to do and what to AVOID. Found in English textbooks and formal writing classes.</p>
+        <div class="eg">❌ "To boldly go..."<br>✅ "To go boldly..."</div>
+        <p><small><em>Rule: Don't split infinitives!</em></small></p>
+      </div>
+      <div class="pvd-side" style="background:linear-gradient(135deg,#E6FFF7,#F5FFFC);">
+        <div class="pvd-badge" style="background:var(--lime);color:var(--navy);">Descriptive</div>
+        <h3 style="color:var(--lime);">📰 The Journalist</h3>
+        <p>Focuses on how language <strong>IS</strong> actually used. Records and explains what native speakers naturally say — without judging right or wrong.</p>
+        <div class="eg">✅ "To boldly go where no<br>man has gone before"<br><small>— if speakers say it, describe it!</small></div>
+      </div>
+    </div>
+
+    <div class="bubble">
+      <div class="av" style="background:#FFD93D;">👵</div>
+      <div>
+        <div class="bname" style="color:#b8860b;">Oma Lu explains...</div>
+        <div class="btext"><p>"The PRESCRIPTIVE grammarian is like me telling Geron 'Boy, don't eat with your mouth open — that is NOT how we do things!' I'm correcting him to a STANDARD. But the DESCRIPTIVE grammarian just watches Geron and says 'Interesting — this child opens his mouth when eating. Let me study WHY.' No judgment, just observation!" 😄</p></div>
+      </div>
+    </div>
+
+    <div class="funfact">All languages and dialects have grammar! There is NO language where "anything goes." Even Caribbean Creole, Patois, and Swahili have their own rule systems — just different from Standard English. <strong>No dialect is "wrong"</strong> — it just has different rules!</div>
+  </div>
+
+  <!-- INTERACTIVE: Click to classify -->
+  <div class="card sky">
+    <h2>🎮 Game: Prescriptive or Descriptive? Click to Classify!</h2>
+    <p>Tap each statement. Is it a PRESCRIPTIVE rule or a DESCRIPTIVE observation?</p>
+    <div id="pvdGame" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;"></div>
+    <div id="pvdResult" style="margin-top:12px;font-weight:700;font-size:0.95rem;"></div>
+  </div>
+</div>
+
+<!-- ===================== HIERARCHY ===================== -->
+<div id="hierarchy" class="section">
+  <div class="sec-title">🏗️ The Grammatical Hierarchy</div>
+
+  <div class="card">
+    <h2>🏫 The School Building Analogy</h2>
+    <p>Teacher Keimon, think of language like a school building. Just as your school is organized into classrooms → floors → wings → the whole building, language is organized into levels too — each one building on the one below!</p>
+
+    <div class="hierarchy" id="hierAnim">
+      <div class="hier-box h1b" style="transition-delay:0.1s;">🏢 SENTENCES<br><small>The whole building!</small></div>
+      <div class="hier-arrow">⬇️</div>
+      <div class="hier-box h2b" style="transition-delay:0.3s;">🏛️ CLAUSES<br><small>The floors</small></div>
+      <div class="hier-arrow">⬇️</div>
+      <div class="hier-box h3b" style="transition-delay:0.5s;">🚪 PHRASES<br><small>The rooms</small></div>
+      <div class="hier-arrow">⬇️</div>
+      <div class="hier-box h4b" style="transition-delay:0.7s;">🧱 WORDS<br><small>The bricks!</small></div>
+    </div>
+    <button onclick="animateHierarchy()" style="display:block;margin:10px auto;background:var(--rose);color:white;border:none;padding:10px 24px;border-radius:20px;font-family:'Baloo 2',cursive;font-size:1rem;cursor:pointer;">▶️ Animate Again!</button>
+  </div>
+
+  <div class="card lime">
+    <h2>🧩 Breaking Down a Sentence</h2>
+    <p>Let's use the sentence: <strong>"My brother won the lottery"</strong> — and see how Teacher Keimon, Shamar, and Aeva break it apart!</p>
+
+    <div class="phrase-demo">
+      <div class="pd-sentence" id="pdSentence">My brother won the lottery</div>
+      <p style="text-align:center;font-size:0.82rem;opacity:0.7;margin-bottom:12px;">👆 Tap a coloured bracket to see what it is!</p>
+      <div style="text-align:center;font-size:1.1rem;line-height:2.5;">
+        <span class="pd-bracket pd-np" onclick="showPD('np')" title="Noun Phrase">[<span class="pd-bracket pd-det" onclick="event.stopPropagation();showPD('det')">My</span> <span class="pd-bracket pd-n" onclick="event.stopPropagation();showPD('n')">brother</span>]</span>
+        <span class="pd-bracket pd-vp" onclick="showPD('vp')" title="Verb Phrase">[<span class="pd-bracket pd-v" onclick="event.stopPropagation();showPD('v')">won</span> [<span class="pd-bracket pd-det" onclick="event.stopPropagation();showPD('det')">the</span> <span class="pd-bracket pd-n" onclick="event.stopPropagation();showPD('n')">lottery</span>]]</span>
+      </div>
+      <div id="pdInfo" style="background:rgba(255,255,255,0.15);border-radius:10px;padding:12px;margin-top:14px;font-size:0.88rem;min-height:40px;text-align:center;">
+        👆 Tap any bracket above!
+      </div>
+      <div class="pd-legend">
+        <span class="pd-leg-item pd-np" style="border:1px solid rgba(255,107,157,0.6);">NP = Noun Phrase</span>
+        <span class="pd-leg-item pd-vp" style="border:1px solid rgba(6,214,160,0.6);">VP = Verb Phrase</span>
+        <span class="pd-leg-item pd-det" style="border:1px solid rgba(255,209,102,0.6);">Det = Determiner</span>
+        <span class="pd-leg-item pd-n" style="border:1px solid rgba(199,125,255,0.6);">N = Noun</span>
+        <span class="pd-leg-item pd-v" style="border:1px solid rgba(17,138,178,0.6);">V = Verb</span>
+      </div>
+    </div>
+
+    <div class="hbox sky">
+      🔑 <strong>Two Key Concepts for every constituent:</strong><br><br>
+      🏷️ <strong>Category</strong> = What TYPE of word/phrase it is (noun, verb, NP, VP...) — this is stored in our mental dictionary from childhood!<br><br>
+      🎭 <strong>Function</strong> = The ROLE it plays in the sentence (subject, object...) — "the plates" has no function alone, but in a sentence it becomes the SUBJECT or OBJECT!
+    </div>
+  </div>
+
+  <div class="card lilac">
+    <h2>🌟 Simple, Compound, Complex Sentences</h2>
+    <div class="bubble">
+      <div class="av" style="background:var(--lilac);">🧒</div>
+      <div>
+        <div class="bname" style="color:#7b2fbe;">Janae explains with food!</div>
+        <div class="btext"><p>"A <strong>simple sentence</strong> is like one scoop of ice cream — just ONE clause. A <strong>compound sentence</strong> is two scoops — two equal clauses joined by 'and/but/or.' A <strong>complex sentence</strong> is a sundae — one main clause PLUS a dependent clause. And a <strong>compound-complex</strong>? That's the whole dessert buffet!" 🍨</p></div>
+      </div>
+    </div>
+    <table class="dtable">
+      <tr><th>Type</th><th>Structure</th><th>Example</th></tr>
+      <tr><td>Simple</td><td>1 clause</td><td>The plates are in the cupboard.</td></tr>
+      <tr><td>Compound</td><td>2+ equal clauses (and/but/or)</td><td>Pamela knows this but does not really care.</td></tr>
+      <tr><td>Complex</td><td>Main + dependent clause</td><td>Pamela knows <em>that the plates are in the cupboard.</em></td></tr>
+      <tr><td>Compound-Complex</td><td>Both above combined</td><td>Pamela knows that the plates are not there but does not care.</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ===================== WORD CLASSES ===================== -->
+<div id="wordclasses" class="section">
+  <div class="sec-title">🎨 The 8 Word Classes</div>
+
+  <div class="card">
+    <h2>🎒 The 8 Members of the Grammar Class!</h2>
+    <p>Teacher Keimon, think of the 8 word classes as your 8 students — each one has a different personality, job, and role in the classroom!</p>
+
+    <div class="wc-grid" id="wcGrid"></div>
+  </div>
+
+  <div class="card lime">
+    <h2>🔬 3 Criteria for Identifying Word Classes</h2>
+    <p>How do we KNOW what word class a word belongs to? Just like you identify a student's learning style — you use multiple clues!</p>
+    <table class="dtable">
+      <tr><th>Criterion</th><th>What It Checks</th><th>Keimon's Way</th></tr>
+      <tr><td>📖 Meaning (Semantic)</td><td>What concept does the word convey?</td><td>Nouns = people/places/things/ideas. Verbs = actions/states. Like asking "what does it mean?"</td></tr>
+      <tr><td>🔤 Form (Morphological)</td><td>What does the word LOOK like?</td><td>-tion ending → noun (action, repetition). -ly ending → adverb (quickly). -able → adjective (reliable)</td></tr>
+      <tr><td>📍 Position (Syntactic)</td><td>Where does the word SIT in a sentence?</td><td>"The ___ is nice" → noun goes there. "She ___ quickly" → verb goes there.</td></tr>
+    </table>
+
+    <div class="bubble">
+      <div class="av" style="background:var(--lime);">🧒</div>
+      <div>
+        <div class="bname" style="color:#056b48;">Blake demonstrates...</div>
+        <div class="btext"><p>"The word COOK can be a verb OR a noun! 'I <strong>cook</strong> dinner' ← verb. 'The <strong>cook</strong> is on holiday' ← noun. You can't just say 'cook is a verb' — it depends on how it's USED! This is called <strong>Gradience</strong> — the fuzzy boundary between word classes."</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPEN vs CLOSED INTERACTIVE -->
+  <div class="card sky">
+    <h2>🚪 Open vs Closed Word Classes — Sort It!</h2>
+    <p>Open classes grow (new words get added!). Closed classes stay fixed forever. Drag/tap each word class into the correct bin!</p>
+    <div class="sort-game" id="openClosedGame">
+      <div class="sort-words" id="ocWords"></div>
+      <div class="sort-bins">
+        <div class="sort-bin" id="bin-open">
+          <h4>📖 OPEN Class<br><small>(Can grow!)</small></h4>
+          <div class="placed-words" id="pw-open"></div>
+        </div>
+        <div class="sort-bin" id="bin-closed">
+          <h4>🔒 CLOSED Class<br><small>(Fixed forever!)</small></h4>
+          <div class="placed-words" id="pw-closed"></div>
+        </div>
+      </div>
+      <div id="ocFeedback" style="margin-top:12px;font-weight:700;font-size:0.9rem;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== NOUNS ===================== -->
+<div id="nouns" class="section">
+  <div class="sec-title">🏷️ Nouns</div>
+
+  <div class="card">
+    <h2>👶 Nouns — The Name-Givers!</h2>
+    <p>A noun is a word referring to a <strong>person, animal, thing, place, or idea</strong>. Nouns are the LARGEST word class — everything in the world has a name! Teacher Keimon, you literally teach little humans to POINT at things and name them as their first language experience. That's nouns! 👆</p>
+    <div class="hbox">
+      Nouns are the most common word class in English. New nouns are added constantly — words like <em>selfie, podcast, cryptocurrency, COVID</em> are all brand new nouns!
+    </div>
+  </div>
+
+  <div class="card lime">
+    <h2>🌈 7 Types of Nouns — Meet the Class!</h2>
+    <div class="noun-types" id="nounTypes"></div>
+  </div>
+
+  <!-- NOUN SORTING GAME -->
+  <div class="card sky">
+    <h2>🎮 Sort the Nouns!</h2>
+    <p>Tap a word, then tap the bin it belongs to!</p>
+    <div class="sort-game">
+      <p style="font-size:0.85rem;color:#888;margin-bottom:10px;">Words to sort:</p>
+      <div class="sort-words" id="nounWords"></div>
+      <div class="sort-bins">
+        <div class="sort-bin" id="bin-concrete">
+          <h4>🪨 Concrete Noun<br><small>(Can be seen/touched)</small></h4>
+          <div class="placed-words" id="pw-concrete"></div>
+        </div>
+        <div class="sort-bin" id="bin-abstract">
+          <h4>💭 Abstract Noun<br><small>(Ideas/feelings)</small></h4>
+          <div class="placed-words" id="pw-abstract"></div>
+        </div>
+      </div>
+      <div id="nounFeedback" style="margin-top:10px;font-weight:700;font-size:0.9rem;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== ADJECTIVES ===================== -->
+<div id="adjectives" class="section">
+  <div class="sec-title">✨ Adjectives</div>
+
+  <div class="card">
+    <h2>🎨 Adjectives — The Describers!</h2>
+    <p>An adjective <strong>modifies a noun or pronoun</strong> by providing descriptive or specific detail. They answer three questions:</p>
+    <div class="hbox">
+      ❓ <strong>What kind?</strong> — Tom bought a <u>used</u> car.<br>
+      ❓ <strong>How many?</strong> — Sally baked <u>ten</u> pies.<br>
+      ❓ <strong>Which ones?</strong> — Bob climbed <u>that</u> tree.
+    </div>
+    <div class="bubble">
+      <div class="av" style="background:var(--rose);">🧒</div>
+      <div>
+        <div class="bname" style="color:#c0392b;">Aviana's adjective test!</div>
+        <div class="btext"><p>"Teacher Keimon — want to know if a word is an adjective? Put it in this sentence: 'The ___ dog barked.' If it fits and makes sense, it's probably an adjective! <em>The <strong>big</strong> dog barked. The <strong>fluffy</strong> dog barked. The <strong>three</strong> dogs barked.</em> See? Easy!" 🐕</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADJECTIVE TYPES FLIP CARDS -->
+  <div class="card lilac">
+    <h2>🃏 6 Types of Adjectives — Tap to Flip!</h2>
+    <p style="font-size:0.85rem;color:#888;margin-bottom:10px;">👇 Tap each card!</p>
+    <div class="flip-grid" id="adjFlips"></div>
+  </div>
+
+  <div class="card lime">
+    <h2>📐 Order of Adjectives — The Golden Rule!</h2>
+    <p>When using multiple adjectives, they MUST follow this order. Teacher Keimon, think of it like lining up students — there's a specific order!</p>
+    <div style="overflow-x:auto;margin:12px 0;">
+      <div style="display:flex;gap:6px;min-width:600px;padding:8px 0;">
+        <div style="flex:1;background:var(--rose);color:white;border-radius:10px;padding:10px 6px;text-align:center;font-size:0.75rem;font-weight:700;">1️⃣<br>Determiner<br><small>the, a, my</small></div>
+        <div style="flex:1;background:var(--coral);color:white;border-radius:10px;padding:10px 6px;text-align:center;font-size:0.75rem;font-weight:700;">2️⃣<br>Opinion<br><small>nice, nasty</small></div>
+        <div style="flex:1;background:var(--gold);color:var(--navy);border-radius:10px;padding:10px 6px;text-align:center;font-size:0.75rem;font-weight:700;">3️⃣<br>Size<br><small>big, tiny</small></div>
+        <div style="flex:1;background:var(--lime);color:var(--navy);border-radius:10px;padding:10px 6px;text-align:center;font-size:0.75rem;font-weight:700;">4️⃣<br>Shape<br><small>round, long</small></div>
+        <div style="flex:1;background:var(--sky);color:white;border-radius:10px;padding:10px 6px;text-align:center;font-size:0.75rem;font-weight:700;">5️⃣<br>Age<br><small>old, young</small></div>
+        <div style="flex:1;background:var(--lilac);color:white;border-radius:10px;padding:10px 6px;text-align:center;font-size:0.75rem;font-weight:700;">6️⃣<br>Colour<br><small>red, blue</small></div>
+        <div style="flex:1;background:#888;color:white;border-radius:10px;padding:10px 6px;text-align:center;font-size:0.75rem;font-weight:700;">7️⃣<br>Origin<br><small>French, Italian</small></div>
+        <div style="flex:1;background:var(--navy);color:white;border-radius:10px;padding:10px 6px;text-align:center;font-size:0.75rem;font-weight:700;">8️⃣<br>Material<br><small>silver, gold</small></div>
+        <div style="flex:1;background:#444;color:white;border-radius:10px;padding:10px 6px;text-align:center;font-size:0.75rem;font-weight:700;">→ NOUN</div>
+      </div>
+    </div>
+    <div class="eg">✅ "a lovely little old rectangular antique silver French whittling knife"<br>❌ "a silver French rectangular old little antique lovely whittling knife" 😬</div>
+    <div class="funfact">The reason "a <strong>big red</strong> balloon" sounds right but "a <strong>red big</strong> balloon" sounds wrong is because of this hidden adjective order that native speakers follow without even knowing it!</div>
+  </div>
+</div>
+
+<!-- ===================== ADVERBS ===================== -->
+<div id="adverbs" class="section">
+  <div class="sec-title">⚡ Adverbs</div>
+
+  <div class="card">
+    <h2>⚡ Adverbs — The Modifiers!</h2>
+    <p>Adverbs modify <strong>verbs, adjectives, or other adverbs</strong> — answering questions like how, when, where, and to what extent.</p>
+    <table class="dtable">
+      <tr><th>Modifies</th><th>Question</th><th>Example</th></tr>
+      <tr><td>Verb</td><td>How?</td><td>He ran <strong>quickly</strong></td></tr>
+      <tr><td>Adjective</td><td>How much?</td><td>She is <strong>very</strong> happy</td></tr>
+      <tr><td>Other adverb</td><td>To what extent?</td><td>He sings <strong>extremely</strong> well</td></tr>
+    </table>
+    <div class="bubble">
+      <div class="av" style="background:var(--sky);">🧒</div>
+      <div>
+        <div class="bname" style="color:#0a4a6b;">Lea's adverb trick!</div>
+        <div class="btext"><p>"Teacher Keimon, lots of adverbs end in <strong>-ly</strong>! Quick → quickly. Happy → happily. Slow → slowly. But watch out — FAST is an adverb AND an adjective! 'She drives <strong>fast</strong>' (adverb) and 'a <strong>fast</strong> car' (adjective). Always check HOW it's used in the sentence!"</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card lime">
+    <h2>🗂️ Types of Adverbs — The Full Family!</h2>
+    <div id="advFlips" class="flip-grid"></div>
+  </div>
+
+  <div class="card sky">
+    <h2>📊 Comparative & Superlative Adverbs</h2>
+    <div class="hbox sky">
+      Short adverbs (fast, hard): Use <strong>-er/-est</strong><br>
+      He runs <strong>fast</strong> → She runs <strong>faster</strong> → He runs <strong>fastest</strong><br><br>
+      Long adverbs ending in -ly: Use <strong>more/most</strong><br>
+      slowly → <strong>more slowly</strong> → <strong>most slowly</strong><br>
+      carefully → <strong>more carefully</strong> → <strong>most carefully</strong>
+    </div>
+    <div class="funfact">Degree adverbs like <em>very</em> and <em>extremely</em> are themselves adverbs! "He sings <strong>very</strong> well" — <em>very</em> modifies the adverb <em>well</em>. An adverb modifying an adverb! 🤯</div>
+  </div>
+</div>
+
+<!-- ===================== MINOR CLASSES ===================== -->
+<div id="minor" class="section">
+  <div class="sec-title">🔗 Minor Word Classes</div>
+
+  <div class="card">
+    <h2>🔗 Prepositions — The Relationship Words!</h2>
+    <p>Prepositions show the <strong>relationship</strong> between a noun/pronoun and other parts of the sentence. They're like the connecting bridges in Teacher Keimon's classroom!</p>
+    <div class="hbox">
+      ⏰ <strong>Time:</strong> at, on, since, in, for — "at 3pm", "in July"<br>
+      📍 <strong>Place:</strong> on, at, under, over, in — "on the table"<br>
+      ➡️ <strong>Direction:</strong> to, into, towards — "walk towards the door"<br>
+      🤝 <strong>Agent:</strong> with, by — "written by Adiaha"<br>
+      🔧 <strong>Instrument:</strong> by, with, on — "cut with scissors"
+    </div>
+    <div class="hbox lime">
+      <strong>Simple prepositions:</strong> One word — on, in, to, from, at, by<br>
+      <strong>Complex prepositions:</strong> More than one word — because of, contrary to, due to, according to
+    </div>
+  </div>
+
+  <div class="card lilac">
+    <h2>🔀 Conjunctions — The Sentence Connectors!</h2>
+    <p>Conjunctions connect words, phrases, or clauses. Think of them as Teacher Keimon holding students' hands to form a line! 🤝</p>
+    <table class="dtable">
+      <tr><th>Type</th><th>Function</th><th>Examples</th></tr>
+      <tr><td>Coordinating (Coordinators)</td><td>Connect EQUAL elements</td><td>and, but, or — "John <strong>and</strong> David", "meat <strong>or</strong> fish"</td></tr>
+      <tr><td>Subordinating (Subordinators)</td><td>Connect main + dependent clause</td><td>when, because, if, although, while, unless</td></tr>
+    </table>
+    <div class="hbox lilac">
+      <strong>Subordinators by type:</strong><br>
+      ⏰ Time: when, after, before, since, until, while<br>
+      💡 Cause: because, since, as, so that<br>
+      🔑 Condition: if, unless, provided that<br>
+      ⚖️ Contrast: although, though, even though, whereas<br>
+      📍 Place: where, wherever<br>
+      🎯 Purpose: so that, in order that
+    </div>
+  </div>
+
+  <div class="card coral">
+    <h2>😮 Interjections & Formulaic Expressions</h2>
+    <div class="bubble">
+      <div class="av" style="background:var(--coral);">👵</div>
+      <div>
+        <div class="bname" style="color:#a94400;">Oma Lu demonstrates...</div>
+        <div class="btext"><p>"<strong>Oh!</strong> That's what Oma Lu says when surprised. <strong>Ouch!</strong> when something hurts. <strong>Hmm</strong> when thinking. <strong>Phew!</strong> when relieved. These are <em>interjections</em> — they express pure emotion and have NO grammatical link to the rest of the sentence. Oma Lu uses them ALL day!" 😂</p></div>
+      </div>
+    </div>
+    <div class="hbox coral">
+      <strong>Formulaic Expressions</strong> — fixed phrases for social situations:<br>
+      Greetings: hello, hi, goodbye, farewell<br>
+      Gratitude: thank you, thanks a lot<br>
+      Apology: sorry, pardon, excuse me<br>
+      Agreement: yes, yeah, okay, right, sure<br><br>
+      <strong>Key feature:</strong> They take NO inflections — you can't say "hellos" or "thanked you"!
+    </div>
+  </div>
+
+  <div class="card gold">
+    <h2>🔍 Special: Existential "there" & Dummy "it"</h2>
+    <table class="dtable">
+      <tr><th>Word</th><th>Regular Use</th><th>Special Use</th><th>Example</th></tr>
+      <tr><td><strong>there</strong></td><td>Adverb of place<br>"Park <em>there</em>"</td><td>Existential there<br>(signals existence)</td><td>"<em>There</em> is a fly in my coffee"</td></tr>
+      <tr><td><strong>it</strong></td><td>3rd person pronoun<br>"<em>It</em> is red"</td><td>Dummy it (vague ref) /<br>Anticipatory it</td><td>"<em>It</em>'s raining" / "<em>It</em>'s great to see you"</td></tr>
+    </table>
+    <div class="funfact">In "<em>There</em> is a parking space <em>there</em>" — the FIRST 'there' is Existential (announces existence) and the SECOND 'there' is an adverb of place! Same word, two different jobs! 🤯</div>
+  </div>
+</div>
+
+<!-- ===================== PRONOUNS ===================== -->
+<div id="pronouns" class="section">
+  <div class="sec-title">👤 Pronouns</div>
+
+  <div class="card">
+    <h2>👤 Pronouns — The Stand-Ins!</h2>
+    <p>A pronoun takes the place of a noun to avoid repetition. Think of them as understudies in a school play — when the main actor (noun) can't be on stage every single line, the understudy (pronoun) fills in! 🎭</p>
+    <div class="eg">"Adiaha walked to school. <strong>She</strong> was carrying her lunch." ← "She" = Adiaha (no need to repeat the name!)</div>
+  </div>
+
+  <div class="card lime">
+    <h2>🎭 Personal Pronouns — The Main Characters!</h2>
+    <table class="dtable">
+      <tr><th>Person</th><th>Singular</th><th>Plural</th><th>Who?</th></tr>
+      <tr><td>1st Person</td><td>I, me, my, mine</td><td>we, us, our, ours</td><td>The speaker(s)</td></tr>
+      <tr><td>2nd Person</td><td>you, your, yours</td><td>you, your, yours</td><td>The person spoken TO</td></tr>
+      <tr><td>3rd Person</td><td>he/she/it, him/her/its</td><td>they, them, their</td><td>Person/thing spoken ABOUT</td></tr>
+    </table>
+
+    <div class="hbox">
+      <strong>3 Forms of Personal Pronouns:</strong><br>
+      👤 <strong>Subject form:</strong> She is a painter. (She = subject)<br>
+      🎯 <strong>Object form:</strong> He praised <em>her</em>. (her = object)<br>
+      🔑 <strong>Possessive form:</strong> It is <em>her</em> best painting. (her = possessive)
+    </div>
+  </div>
+
+  <div class="card sky">
+    <h2>🃏 Types of Pronouns — Flip to Learn!</h2>
+    <div class="flip-grid" id="pronounFlips"></div>
+  </div>
+
+  <div class="card lilac">
+    <h2>🔍 WHO vs WHOM vs WHOSE — Cracked!</h2>
+    <div class="bubble">
+      <div class="av" style="background:var(--lilac);">🧒</div>
+      <div>
+        <div class="bname" style="color:#7b2fbe;">Geron's trick...</div>
+        <div class="btext"><p>"Teacher Keimon, I have the BEST trick for who/whom! Replace it with he/him in your head. If HE sounds right → use WHO. If HIM sounds right → use WHOM. '<strong>Who</strong> taught you?' → 'HE taught you' ✅ '<strong>Whom</strong> did you meet?' → 'You met HIM' ✅ Notice WHO and HE don't end in M. WHOM and HIM both end in M!" 🎯</p></div>
+      </div>
+    </div>
+    <table class="dtable">
+      <tr><th>Pronoun</th><th>Used as...</th><th>Example</th></tr>
+      <tr><td><strong>WHO</strong></td><td>Subject of verb</td><td><em>Who</em> taught you? (Who = subject)</td></tr>
+      <tr><td><strong>WHOM</strong></td><td>Object of verb or preposition</td><td><em>Whom</em> did you meet? For <em>whom</em> is this?</td></tr>
+      <tr><td><strong>WHOSE</strong></td><td>Possessive</td><td><em>Whose</em> book is this?</td></tr>
+    </table>
+  </div>
+
+  <div class="card coral">
+    <h2>🪞 Reflexive vs Intensive Pronouns</h2>
+    <p>Both end in <strong>-self / -selves</strong>: myself, yourself, herself, himself, itself, ourselves, themselves</p>
+    <table class="dtable">
+      <tr><th>Type</th><th>What it does</th><th>Test</th><th>Example</th></tr>
+      <tr><td>🪞 Reflexive</td><td>Refers back to the subject; NEEDED for meaning</td><td>Remove it → sentence breaks!</td><td>"Anna bought <em>herself</em> a dress" (for WHOM? needs the pronoun!)</td></tr>
+      <tr><td>💪 Intensive</td><td>Emphasises — purely optional!</td><td>Remove it → same meaning</td><td>"I <em>myself</em> pulled the boy out" (remove 'myself' → still makes sense!)</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ===================== PHRASES ===================== -->
+<div id="phrases" class="section">
+  <div class="sec-title">🧩 English Phrases</div>
+
+  <div class="card">
+    <h2>🧩 What is a Phrase?</h2>
+    <p>A phrase is a <strong>group of words (or even one word!) that functions as a single grammatical unit</strong>. It does NOT contain a subject AND a verb together — that would make it a clause!</p>
+    <div class="hbox">
+      Traditional: A phrase = group of words acting as a unit<br>
+      Modern: Even a SINGLE word can be a phrase if it plays the same role!<br><br>
+      📌 "(The owner of the white house) is here." → multi-word NP<br>
+      📌 "(John) is here." → single-word NP — John alone is the whole noun phrase!
+    </div>
+  </div>
+
+  <div class="card lime">
+    <h2>🔑 Head, Modifier, Complement — The Leadership Structure!</h2>
+    <div class="bubble">
+      <div class="av" style="background:var(--lime);">👑</div>
+      <div>
+        <div class="bname" style="color:#056b48;">Adiaha on phrase structure...</div>
+        <div class="btext"><p>"A phrase is like a classroom project group! The <strong>HEAD</strong> is the leader — the most important word that determines what type the phrase is. The <strong>MODIFIER</strong> is optional — adds extra info but isn't essential. The <strong>COMPLEMENT</strong> is necessary — the project can't be completed without it!" 📋</p></div>
+      </div>
+    </div>
+    <table class="dtable">
+      <tr><th>Element</th><th>What It Is</th><th>Optional?</th><th>Example</th></tr>
+      <tr><td>HEAD</td><td>The central/most important word</td><td>❌ NEVER</td><td><em>fans</em> in "eager fans"</td></tr>
+      <tr><td>COMPLEMENT</td><td>Necessary to complete the head's meaning</td><td>❌ RARELY</td><td>"Sheila fractured [her ankle]" — ankle needed!</td></tr>
+      <tr><td>MODIFIER</td><td>Optional — adds extra info</td><td>✅ YES</td><td>"eager" in "eager fans" — not required</td></tr>
+    </table>
+    <div class="hbox lime">
+      🔍 <strong>Restrictive vs Non-Restrictive Modification:</strong><br>
+      "<strong>long</strong> books" — RESTRICTIVE: 'long' narrows which books we mean<br>
+      "The President, <strong>who is in his 7th year</strong>, has one year left" — NON-RESTRICTIVE: extra info, doesn't change who we mean
+    </div>
+  </div>
+
+  <!-- 5 PHRASE TYPES FLIP CARDS -->
+  <div class="card sky">
+    <h2>🃏 The 5 Types of Phrases — Tap to Flip!</h2>
+    <div class="flip-grid" id="phraseFlips"></div>
+  </div>
+
+  <!-- SENTENCE BUILDER GAME -->
+  <div class="card lilac">
+    <h2>🎮 Sentence Builder Game!</h2>
+    <p>Build the sentence by tapping the word pieces in the correct order to fill the slots!</p>
+    <div id="sbGame"></div>
+  </div>
+</div>
+
+<!-- ===================== QUIZ ===================== -->
+<div id="quiz" class="section">
+  <div class="quiz-wrap">
+    <div class="quiz-h">🎯 Teacher Keimon's Grammar Quiz!</div>
+    <div class="quiz-sub">35 questions across all topics — Adiaha is cheering you on! 👑</div>
+    <div class="prog-wrap"><div class="prog-fill" id="progBar" style="width:0%"></div></div>
+
+    <!-- Q1 -->
+    <div class="qb" id="qb1"><div class="qnum">Q1 of 35 — Multiple Choice</div>
+    <div class="qtext">Grammar that focuses on how language IS ACTUALLY USED — without judging right or wrong — is called ___?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,1,'w')">Prescriptive grammar</button>
+      <button class="mco" onclick="mc(this,1,'c')">Descriptive grammar</button>
+      <button class="mco" onclick="mc(this,1,'w')">Normative grammar</button>
+      <button class="mco" onclick="mc(this,1,'w')">Corrective grammar</button>
+    </div><div class="qfb" id="fb1"></div></div>
+
+    <!-- Q2 -->
+    <div class="qb" id="qb2"><div class="qnum">Q2 of 35 — True or False</div>
+    <div class="qtext">Only Standard English has grammar. Dialects like Creole or Patois have no grammar rules at all.</div>
+    <div class="tf-opts">
+      <button class="tfo tc" onclick="tf(this,2,false)">✅ TRUE</button>
+      <button class="tfo fc" onclick="tf(this,2,true)">❌ FALSE</button>
+    </div><div class="qfb" id="fb2"></div></div>
+
+    <!-- Q3 -->
+    <div class="qb" id="qb3"><div class="qnum">Q3 of 35 — Multiple Choice</div>
+    <div class="qtext">In the grammatical hierarchy, which level sits at the BOTTOM — the basic building blocks?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,3,'w')">Sentences</button>
+      <button class="mco" onclick="mc(this,3,'w')">Clauses</button>
+      <button class="mco" onclick="mc(this,3,'w')">Phrases</button>
+      <button class="mco" onclick="mc(this,3,'c')">Words</button>
+    </div><div class="qfb" id="fb3"></div></div>
+
+    <!-- Q4 -->
+    <div class="qb" id="qb4"><div class="qnum">Q4 of 35 — Multiple Choice</div>
+    <div class="qtext">Aeva says: "The doctor prescribed medication AND told me what NOT to do." This perfectly describes which type of grammar?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,4,'c')">Prescriptive grammar</button>
+      <button class="mco" onclick="mc(this,4,'w')">Descriptive grammar</button>
+      <button class="mco" onclick="mc(this,4,'w')">Generative grammar</button>
+      <button class="mco" onclick="mc(this,4,'w')">Structural grammar</button>
+    </div><div class="qfb" id="fb4"></div></div>
+
+    <!-- Q5 -->
+    <div class="qb" id="qb5"><div class="qnum">Q5 of 35 — True or False</div>
+    <div class="qtext">A word can only ever belong to ONE word class — it's impossible for a word to be both a noun AND a verb.</div>
+    <div class="tf-opts">
+      <button class="tfo tc" onclick="tf(this,5,false)">✅ TRUE</button>
+      <button class="tfo fc" onclick="tf(this,5,true)">❌ FALSE</button>
+    </div><div class="qfb" id="fb5"></div></div>
+
+    <!-- Q6 -->
+    <div class="qb" id="qb6"><div class="qnum">Q6 of 35 — Multiple Choice</div>
+    <div class="qtext">The word "happiness" ends in -ness. Using the FORM/MORPHOLOGICAL criterion, what word class is it?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,6,'c')">Noun</button>
+      <button class="mco" onclick="mc(this,6,'w')">Adverb</button>
+      <button class="mco" onclick="mc(this,6,'w')">Adjective</button>
+      <button class="mco" onclick="mc(this,6,'w')">Verb</button>
+    </div><div class="qfb" id="fb6"></div></div>
+
+    <!-- Q7 -->
+    <div class="qb" id="qb7"><div class="qnum">Q7 of 35 — Multiple Choice</div>
+    <div class="qtext">Blake says: "I never invent new prepositions or conjunctions — those word lists stay FIXED forever." This describes which type of word class?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,7,'w')">Open class</button>
+      <button class="mco" onclick="mc(this,7,'c')">Closed class</button>
+      <button class="mco" onclick="mc(this,7,'w')">Major class</button>
+      <button class="mco" onclick="mc(this,7,'w')">Free class</button>
+    </div><div class="qfb" id="fb7"></div></div>
+
+    <!-- Q8 -->
+    <div class="qb" id="qb8"><div class="qnum">Q8 of 35 — True or False</div>
+    <div class="qtext">"London", "Adiaha", and "Caribbean" are all examples of PROPER nouns.</div>
+    <div class="tf-opts">
+      <button class="tfo tc" onclick="tf(this,8,true)">✅ TRUE</button>
+      <button class="tfo fc" onclick="tf(this,8,false)">❌ FALSE</button>
+    </div><div class="qfb" id="fb8"></div></div>
+
+    <!-- Q9 -->
+    <div class="qb" id="qb9"><div class="qnum">Q9 of 35 — Multiple Choice</div>
+    <div class="qtext">Oma Lu says "my family" and "the jury" are single words for groups. What type of noun are these?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,9,'w')">Abstract noun</button>
+      <button class="mco" onclick="mc(this,9,'w')">Proper noun</button>
+      <button class="mco" onclick="mc(this,9,'c')">Collective noun</button>
+      <button class="mco" onclick="mc(this,9,'w')">Countable noun</button>
+    </div><div class="qfb" id="fb9"></div></div>
+
+    <!-- Q10 -->
+    <div class="qb" id="qb10"><div class="qnum">Q10 of 35 — Multiple Choice</div>
+    <div class="qtext">Which of these words CANNOT be made plural — and is therefore an uncountable noun?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,10,'w')">Book</button>
+      <button class="mco" onclick="mc(this,10,'w')">River</button>
+      <button class="mco" onclick="mc(this,10,'c')">Milk</button>
+      <button class="mco" onclick="mc(this,10,'w')">Chair</button>
+    </div><div class="qfb" id="fb10"></div></div>
+
+    <!-- Q11 Matching -->
+    <div class="qb" id="qb11"><div class="qnum">Q11 of 35 — Matching</div>
+    <div class="qtext">Match each noun type to its example!</div>
+    <div class="match-wrap">
+      <div class="match-col"><h4>Noun Type</h4>
+        <div class="mi left-item" data-p="na1" onclick="doMatch(this)">Abstract noun</div>
+        <div class="mi left-item" data-p="na2" onclick="doMatch(this)">Concrete noun</div>
+        <div class="mi left-item" data-p="na3" onclick="doMatch(this)">Collective noun</div>
+        <div class="mi left-item" data-p="na4" onclick="doMatch(this)">Proper noun</div>
+      </div>
+      <div class="match-col"><h4>Example</h4>
+        <div class="mi right-item" data-p="na3" onclick="doMatch(this)">audience</div>
+        <div class="mi right-item" data-p="na1" onclick="doMatch(this)">happiness</div>
+        <div class="mi right-item" data-p="na4" onclick="doMatch(this)">Keimon</div>
+        <div class="mi right-item" data-p="na2" onclick="doMatch(this)">tree</div>
+      </div>
+    </div><div class="qfb" id="fb11"></div></div>
+
+    <!-- Q12 -->
+    <div class="qb" id="qb12"><div class="qnum">Q12 of 35 — Multiple Choice</div>
+    <div class="qtext">An adjective that STATES A QUALITY of the noun it modifies is a ___ adjective.</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,12,'w')">Limiting adjective</button>
+      <button class="mco" onclick="mc(this,12,'w')">Proper adjective</button>
+      <button class="mco" onclick="mc(this,12,'c')">Descriptive adjective</button>
+      <button class="mco" onclick="mc(this,12,'w')">Compound adjective</button>
+    </div><div class="qfb" id="fb12"></div></div>
+
+    <!-- Q13 -->
+    <div class="qb" id="qb13"><div class="qnum">Q13 of 35 — True or False</div>
+    <div class="qtext">In "She is taking a class on nineteenth-century literature" — a hyphen is needed because the adjective comes BEFORE the noun.</div>
+    <div class="tf-opts">
+      <button class="tfo tc" onclick="tf(this,13,true)">✅ TRUE</button>
+      <button class="tfo fc" onclick="tf(this,13,false)">❌ FALSE</button>
+    </div><div class="qfb" id="fb13"></div></div>
+
+    <!-- Q14 -->
+    <div class="qb" id="qb14"><div class="qnum">Q14 of 35 — Multiple Choice</div>
+    <div class="qtext">Shiloh wants to describe a small old red Italian wooden box. What is the CORRECT order?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,14,'w')">A red old small wooden Italian box</button>
+      <button class="mco" onclick="mc(this,14,'w')">A wooden Italian red old small box</button>
+      <button class="mco" onclick="mc(this,14,'c')">A small old red Italian wooden box</button>
+      <button class="mco" onclick="mc(this,14,'w')">An Italian old small red wooden box</button>
+    </div><div class="qfb" id="fb14"></div></div>
+
+    <!-- Q15 -->
+    <div class="qb" id="qb15"><div class="qnum">Q15 of 35 — Multiple Choice</div>
+    <div class="qtext">In "He ran quickly" — what does the adverb "quickly" modify?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,15,'w')">A noun</button>
+      <button class="mco" onclick="mc(this,15,'c')">A verb</button>
+      <button class="mco" onclick="mc(this,15,'w')">An adjective</button>
+      <button class="mco" onclick="mc(this,15,'w')">Another adverb</button>
+    </div><div class="qfb" id="fb15"></div></div>
+
+    <!-- Q16 -->
+    <div class="qb" id="qb16"><div class="qnum">Q16 of 35 — True or False</div>
+    <div class="qtext">Manner, Time, and Place adverbs are collectively known as Circumstantial Adverbs.</div>
+    <div class="tf-opts">
+      <button class="tfo tc" onclick="tf(this,16,true)">✅ TRUE</button>
+      <button class="tfo fc" onclick="tf(this,16,false)">❌ FALSE</button>
+    </div><div class="qfb" id="fb16"></div></div>
+
+    <!-- Q17 matching -->
+    <div class="qb" id="qb17"><div class="qnum">Q17 of 35 — Matching</div>
+    <div class="qtext">Match each adverb type to its example!</div>
+    <div class="match-wrap">
+      <div class="match-col"><h4>Adverb Type</h4>
+        <div class="mi left-item" data-p="av1" onclick="doMatch(this)">Manner adverb</div>
+        <div class="mi left-item" data-p="av2" onclick="doMatch(this)">Time adverb</div>
+        <div class="mi left-item" data-p="av3" onclick="doMatch(this)">Place adverb</div>
+        <div class="mi left-item" data-p="av4" onclick="doMatch(this)">Degree adverb</div>
+      </div>
+      <div class="match-col"><h4>Example</h4>
+        <div class="mi right-item" data-p="av3" onclick="doMatch(this)">Put the box there</div>
+        <div class="mi right-item" data-p="av1" onclick="doMatch(this)">She sang loudly</div>
+        <div class="mi right-item" data-p="av4" onclick="doMatch(this)">He sings extremely well</div>
+        <div class="mi right-item" data-p="av2" onclick="doMatch(this)">Give it back, now!</div>
+      </div>
+    </div><div class="qfb" id="fb17"></div></div>
+
+    <!-- Q18 -->
+    <div class="qb" id="qb18"><div class="qnum">Q18 of 35 — Multiple Choice</div>
+    <div class="qtext">Logan says "because, since, although, if, unless" are all examples of ___?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,18,'w')">Coordinating conjunctions</button>
+      <button class="mco" onclick="mc(this,18,'c')">Subordinating conjunctions</button>
+      <button class="mco" onclick="mc(this,18,'w')">Prepositions</button>
+      <button class="mco" onclick="mc(this,18,'w')">Interjections</button>
+    </div><div class="qfb" id="fb18"></div></div>
+
+    <!-- Q19 -->
+    <div class="qb" id="qb19"><div class="qnum">Q19 of 35 — True or False</div>
+    <div class="qtext">Oma Lu says "Ouch!" when she stubs her toe. "Ouch" is an interjection and has a grammatical link to the sentence structure.</div>
+    <div class="tf-opts">
+      <button class="tfo tc" onclick="tf(this,19,false)">✅ TRUE</button>
+      <button class="tfo fc" onclick="tf(this,19,true)">❌ FALSE</button>
+    </div><div class="qfb" id="fb19"></div></div>
+
+    <!-- Q20 fill -->
+    <div class="qb" id="qb20"><div class="qnum">Q20 of 35 — Fill in the Blank</div>
+    <div class="qtext">Select the correct words:</div>
+    <div style="line-height:2.8;font-size:0.97rem;font-weight:600;">
+      "There is a fly in my coffee" — here, <em>there</em> is
+      <select class="fill-sel" id="f20a" onchange="fill20()">
+        <option value="">— choose —</option>
+        <option value="w">an adverb of place</option>
+        <option value="c">existential there</option>
+        <option value="w">a pronoun</option>
+      </select>
+      because it introduces
+      <select class="fill-sel" id="f20b" onchange="fill20()">
+        <option value="">— choose —</option>
+        <option value="w">a question</option>
+        <option value="c">the existence of something</option>
+        <option value="w">a command</option>
+      </select>.
+    </div><div class="qfb" id="fb20"></div></div>
+
+    <!-- Q21 -->
+    <div class="qb" id="qb21"><div class="qnum">Q21 of 35 — Multiple Choice</div>
+    <div class="qtext">In "I, we, me, us, my, our" — these pronouns refer to the person SPEAKING. What "person" category are they?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,21,'w')">Second person</button>
+      <button class="mco" onclick="mc(this,21,'w')">Third person</button>
+      <button class="mco" onclick="mc(this,21,'c')">First person</button>
+      <button class="mco" onclick="mc(this,21,'w')">Reflexive person</button>
+    </div><div class="qfb" id="fb21"></div></div>
+
+    <!-- Q22 -->
+    <div class="qb" id="qb22"><div class="qnum">Q22 of 35 — True or False</div>
+    <div class="qtext">A REFLEXIVE pronoun can be removed from a sentence without changing its meaning.</div>
+    <div class="tf-opts">
+      <button class="tfo tc" onclick="tf(this,22,false)">✅ TRUE</button>
+      <button class="tfo fc" onclick="tf(this,22,true)">❌ FALSE</button>
+    </div><div class="qfb" id="fb22"></div></div>
+
+    <!-- Q23 -->
+    <div class="qb" id="qb23"><div class="qnum">Q23 of 35 — Multiple Choice</div>
+    <div class="qtext">Geron's trick: "You met ___?" If HIM sounds right in that slot, which interrogative pronoun do you use?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,23,'w')">Who</button>
+      <button class="mco" onclick="mc(this,23,'c')">Whom</button>
+      <button class="mco" onclick="mc(this,23,'w')">Whose</button>
+      <button class="mco" onclick="mc(this,23,'w')">Which</button>
+    </div><div class="qfb" id="fb23"></div></div>
+
+    <!-- Q24 matching -->
+    <div class="qb" id="qb24"><div class="qnum">Q24 of 35 — Matching</div>
+    <div class="qtext">Match each phrase type to its head word!</div>
+    <div class="match-wrap">
+      <div class="match-col"><h4>Phrase Type</h4>
+        <div class="mi left-item" data-p="ph1" onclick="doMatch(this)">Noun Phrase (NP)</div>
+        <div class="mi left-item" data-p="ph2" onclick="doMatch(this)">Verb Phrase (VP)</div>
+        <div class="mi left-item" data-p="ph3" onclick="doMatch(this)">Adjective Phrase (AdjP)</div>
+        <div class="mi left-item" data-p="ph4" onclick="doMatch(this)">Prepositional Phrase (PP)</div>
+      </div>
+      <div class="match-col"><h4>Head / Example</h4>
+        <div class="mi right-item" data-p="ph4" onclick="doMatch(this)">on the waterfront</div>
+        <div class="mi right-item" data-p="ph1" onclick="doMatch(this)">the happy students</div>
+        <div class="mi right-item" data-p="ph2" onclick="doMatch(this)">has never looked</div>
+        <div class="mi right-item" data-p="ph3" onclick="doMatch(this)">very puzzled</div>
+      </div>
+    </div><div class="qfb" id="fb24"></div></div>
+
+    <!-- Q25 -->
+    <div class="qb" id="qb25"><div class="qnum">Q25 of 35 — Multiple Choice</div>
+    <div class="qtext">In the phrase "eager fans" — the word "eager" is a ___?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,25,'w')">Complement</button>
+      <button class="mco" onclick="mc(this,25,'c')">Modifier</button>
+      <button class="mco" onclick="mc(this,25,'w')">Head</button>
+      <button class="mco" onclick="mc(this,25,'w')">Subject</button>
+    </div><div class="qfb" id="fb25"></div></div>
+
+    <!-- Q26 -->
+    <div class="qb" id="qb26"><div class="qnum">Q26 of 35 — True or False</div>
+    <div class="qtext">A phrase traditionally does NOT contain a subject AND a verb together — that combination makes it a clause, not a phrase.</div>
+    <div class="tf-opts">
+      <button class="tfo tc" onclick="tf(this,26,true)">✅ TRUE</button>
+      <button class="tfo fc" onclick="tf(this,26,false)">❌ FALSE</button>
+    </div><div class="qfb" id="fb26"></div></div>
+
+    <!-- Q27 -->
+    <div class="qb" id="qb27"><div class="qnum">Q27 of 35 — Multiple Choice</div>
+    <div class="qtext">Aviana says: "John has never looked at me like that." The VP here uses which structure?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,27,'c')">Auxiliary (have) + head verb in past participle</button>
+      <button class="mco" onclick="mc(this,27,'w')">Main verb only</button>
+      <button class="mco" onclick="mc(this,27,'w')">Preposition + noun</button>
+      <button class="mco" onclick="mc(this,27,'w')">Subject + object</button>
+    </div><div class="qfb" id="fb27"></div></div>
+
+    <!-- Q28 -->
+    <div class="qb" id="qb28"><div class="qnum">Q28 of 35 — Multiple Choice</div>
+    <div class="qtext">In the NP "seven boxes fell" — what type of pre-modifier is "seven"?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,28,'w')">Adjective</button>
+      <button class="mco" onclick="mc(this,28,'w')">Determiner article</button>
+      <button class="mco" onclick="mc(this,28,'c')">Numeral</button>
+      <button class="mco" onclick="mc(this,28,'w')">Genitive pronoun</button>
+    </div><div class="qfb" id="fb28"></div></div>
+
+    <!-- Q29 fill -->
+    <div class="qb" id="qb29"><div class="qnum">Q29 of 35 — Fill in the Blank</div>
+    <div class="qtext">Complete the sentence about phrase types:</div>
+    <div style="line-height:2.8;font-size:0.97rem;font-weight:600;">
+      An Adverb Phrase (AdvP) MUST contain a head which must be
+      <select class="fill-sel" id="f29a" onchange="fill29()">
+        <option value="">— choose —</option>
+        <option value="w">a noun</option>
+        <option value="c">an adverb</option>
+        <option value="w">a verb</option>
+      </select>
+      and a Prepositional Phrase (PP) consists of a preposition and an
+      <select class="fill-sel" id="f29b" onchange="fill29()">
+        <option value="">— choose —</option>
+        <option value="w">adjective</option>
+        <option value="w">adverb</option>
+        <option value="c">NP (noun phrase)</option>
+      </select>.
+    </div><div class="qfb" id="fb29"></div></div>
+
+    <!-- Q30 -->
+    <div class="qb" id="qb30"><div class="qnum">Q30 of 35 — True or False</div>
+    <div class="qtext">The word class of a word determines its FUNCTION in a sentence — e.g., "the plates" is always the subject regardless of context.</div>
+    <div class="tf-opts">
+      <button class="tfo tc" onclick="tf(this,30,false)">✅ TRUE</button>
+      <button class="tfo fc" onclick="tf(this,30,true)">❌ FALSE</button>
+    </div><div class="qfb" id="fb30"></div></div>
+
+    <!-- Q31 -->
+    <div class="qb" id="qb31"><div class="qnum">Q31 of 35 — Multiple Choice</div>
+    <div class="qtext">Oma Lu has ALWAYS made her famous soup recipe, and it is DEFINITELY hers. The possessive pronoun that "stands alone" to replace a noun is ___ form.</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,31,'w')">Subject pronoun</button>
+      <button class="mco" onclick="mc(this,31,'w')">Reflexive pronoun</button>
+      <button class="mco" onclick="mc(this,31,'c')">Standalone possessive pronoun (mine, yours, hers...)</button>
+      <button class="mco" onclick="mc(this,31,'w')">Demonstrative pronoun</button>
+    </div><div class="qfb" id="fb31"></div></div>
+
+    <!-- Q32 -->
+    <div class="qb" id="qb32"><div class="qnum">Q32 of 35 — Multiple Choice</div>
+    <div class="qtext">In "The most friendly lions" — what is the function of the AdjP "most friendly"?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,32,'c')">It directly modifies the noun (lions)</button>
+      <button class="mco" onclick="mc(this,32,'w')">It complements the subject NP</button>
+      <button class="mco" onclick="mc(this,32,'w')">It functions as an object complement</button>
+      <button class="mco" onclick="mc(this,32,'w')">It is the head of the VP</button>
+    </div><div class="qfb" id="fb32"></div></div>
+
+    <!-- Q33 -->
+    <div class="qb" id="qb33"><div class="qnum">Q33 of 35 — True or False</div>
+    <div class="qtext">The noun class is a CLOSED word class — no new nouns have been invented in the modern era.</div>
+    <div class="tf-opts">
+      <button class="tfo tc" onclick="tf(this,33,false)">✅ TRUE</button>
+      <button class="tfo fc" onclick="tf(this,33,true)">❌ FALSE</button>
+    </div><div class="qfb" id="fb33"></div></div>
+
+    <!-- Q34 matching -->
+    <div class="qb" id="qb34"><div class="qnum">Q34 of 35 — Matching</div>
+    <div class="qtext">Match each subordinating conjunction to its type!</div>
+    <div class="match-wrap">
+      <div class="match-col"><h4>Conjunction</h4>
+        <div class="mi left-item" data-p="sc1" onclick="doMatch(this)">because</div>
+        <div class="mi left-item" data-p="sc2" onclick="doMatch(this)">although</div>
+        <div class="mi left-item" data-p="sc3" onclick="doMatch(this)">if</div>
+        <div class="mi left-item" data-p="sc4" onclick="doMatch(this)">when</div>
+      </div>
+      <div class="match-col"><h4>Type</h4>
+        <div class="mi right-item" data-p="sc3" onclick="doMatch(this)">Condition</div>
+        <div class="mi right-item" data-p="sc1" onclick="doMatch(this)">Cause/Reason</div>
+        <div class="mi right-item" data-p="sc4" onclick="doMatch(this)">Time</div>
+        <div class="mi right-item" data-p="sc2" onclick="doMatch(this)">Contrast/Concession</div>
+      </div>
+    </div><div class="qfb" id="fb34"></div></div>
+
+    <!-- Q35 -->
+    <div class="qb" id="qb35"><div class="qnum">Q35 of 35 — Multiple Choice</div>
+    <div class="qtext">Gradience in grammar refers to ___?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,35,'w')">The system for grading student essays</button>
+      <button class="mco" onclick="mc(this,35,'c')">The fuzzy, overlapping boundaries between word classes</button>
+      <button class="mco" onclick="mc(this,35,'w')">The hierarchy from words to sentences</button>
+      <button class="mco" onclick="mc(this,35,'w')">The rule that adjectives must come before nouns</button>
+    </div><div class="qfb" id="fb35"></div></div>
+
+    <button class="sub-btn" onclick="submitQ()">🎉 See My Results!</button>
+  </div>
+
+  <div class="score-board" id="scoreBoard">
+    <div style="font-size:3rem;">🎊</div>
+    <h2>Grammar Quiz Done!</h2>
+    <div class="score-num" id="scoreNum">--</div>
+    <div style="font-size:0.9rem;opacity:0.8;">out of 35</div>
+    <div class="score-msg" id="scoreMsg">--</div>
+    <button class="retry-btn" onclick="retryQ()">🔄 Try Again!</button>
+  </div>
+</div>
+
+<script>
+// ===== FLOATING LETTERS =====
+(function(){
+  const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+  const wrap=document.getElementById('bgLetters');
+  for(let i=0;i<25;i++){
+    const el=document.createElement('div');
+    el.className='bg-letter';
+    el.textContent=letters[Math.floor(Math.random()*letters.length)];
+    el.style.left=Math.random()*100+'%';
+    el.style.animationDuration=(12+Math.random()*18)+'s';
+    el.style.animationDelay=-(Math.random()*20)+'s';
+    wrap.appendChild(el);
+  }
+})();
+
+// ===== NAV =====
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='hierarchy') setTimeout(animateHierarchy,300);
+}
+
+// ===== HIERARCHY ANIMATION =====
+function animateHierarchy(){
+  const boxes=document.querySelectorAll('.hier-box');
+  const arrows=document.querySelectorAll('.hier-arrow');
+  boxes.forEach(b=>{b.classList.remove('visible');});
+  arrows.forEach(a=>{a.classList.remove('visible');});
+  setTimeout(()=>{
+    boxes.forEach((b,i)=>{
+      setTimeout(()=>b.classList.add('visible'),i*250);
+    });
+    arrows.forEach((a,i)=>{
+      setTimeout(()=>a.classList.add('visible'),i*250+200);
+    });
+  },100);
+}
+
+// ===== PHRASE DIAGRAM =====
+const pdData={
+  np:'🟥 NOUN PHRASE (NP)\nA phrase whose head is a NOUN.\n"My brother" = NP containing determiner + noun.',
+  vp:'🟩 VERB PHRASE (VP)\nA phrase whose head is a VERB.\n"won the lottery" = VP containing verb + NP.',
+  det:'🟨 DETERMINER\nWords like the, a, my, this that come before nouns.\n"My" and "the" are determiners here.',
+  n:'🟪 NOUN\nThe head of a Noun Phrase.\n"brother" and "lottery" are the noun heads.',
+  v:'🟦 VERB\nThe head of the Verb Phrase.\n"won" is the action verb — the head of the VP.'
+};
+function showPD(type){
+  const el=document.getElementById('pdInfo');
+  el.textContent=pdData[type]||'Tap a bracket!';
+}
+
+// ===== PRESCRIPTIVE vs DESCRIPTIVE GAME =====
+const pvdItems=[
+  {text:"Don't split infinitives",ans:'p'},
+  {text:"Native speakers naturally say 'they' for singular",ans:'d'},
+  {text:"Always use 'whom' as an object",ans:'p'},
+  {text:"Many speakers use 'gotten' as past participle",ans:'d'},
+  {text:"Never end a sentence with a preposition",ans:'p'},
+  {text:"Children acquire negation rules by age 3",ans:'d'},
+];
+let pvdAnswers={};
+(function buildPVD(){
+  const wrap=document.getElementById('pvdGame');
+  if(!wrap)return;
+  wrap.style.cssText='display:flex;flex-direction:column;gap:12px;margin-top:14px;';
+  pvdItems.forEach((item,i)=>{
+    const row=document.createElement('div');
+    row.style.cssText='display:flex;align-items:center;gap:12px;background:#f8f8f8;border-radius:14px;padding:14px 16px;border:2px solid #eee;transition:border-color 0.3s;flex-wrap:wrap;';
+    row.id='pvd-row-'+i;
+    const label=document.createElement('span');
+    label.textContent=item.text;
+    label.style.cssText='flex:1;font-weight:700;font-size:0.93rem;min-width:180px;';
+    const btnP=document.createElement('button');
+    btnP.textContent='📏 Prescriptive';
+    btnP.style.cssText='padding:8px 16px;border-radius:20px;border:2px solid var(--rose);background:white;color:var(--rose);font-family:Quicksand,sans-serif;font-weight:800;font-size:0.82rem;cursor:pointer;transition:all 0.2s;white-space:nowrap;';
+    const btnD=document.createElement('button');
+    btnD.textContent='🔍 Descriptive';
+    btnD.style.cssText='padding:8px 16px;border-radius:20px;border:2px solid var(--lime);background:white;color:var(--navy);font-family:Quicksand,sans-serif;font-weight:800;font-size:0.82rem;cursor:pointer;transition:all 0.2s;white-space:nowrap;';
+    function handleGuess(guess){
+      if(pvdAnswers[i]!==undefined)return;
+      pvdAnswers[i]=guess;
+      btnP.disabled=true;btnD.disabled=true;
+      const correct=guess===item.ans;
+      if(correct){
+        row.style.borderColor=guess==='p'?'var(--rose)':'var(--lime)';
+        row.style.background=guess==='p'?'#fff0f5':'#f0fff8';
+        if(guess==='p'){btnP.style.background='var(--rose)';btnP.style.color='white';}
+        else{btnD.style.background='var(--lime)';btnD.style.color='var(--navy)';}
+        const tick=document.createElement('span');
+        tick.textContent='✅ Correct!';tick.style.cssText='font-weight:800;color:var(--lime);font-size:0.85rem;';
+        row.appendChild(tick);
+      } else {
+        row.style.borderColor='var(--coral)';row.style.background='#fff5f2';
+        if(guess==='p'){btnP.style.background='var(--coral)';btnP.style.color='white';}
+        else{btnD.style.background='var(--coral)';btnD.style.color='white';}
+        const hint=document.createElement('span');
+        hint.textContent='❌ It\'s '+(item.ans==='p'?'📏 Prescriptive':'🔍 Descriptive')+'!';
+        hint.style.cssText='font-weight:800;color:var(--coral);font-size:0.85rem;';
+        // also highlight correct button
+        if(item.ans==='p'){btnP.style.background='var(--rose)';btnP.style.color='white';}
+        else{btnD.style.background='var(--lime)';btnD.style.color='var(--navy)';}
+        row.appendChild(hint);
+      }
+      const r=document.getElementById('pvdResult');
+      const done=Object.keys(pvdAnswers).length;
+      if(done===pvdItems.length){
+        const score=pvdItems.filter((_,j)=>pvdAnswers[j]===pvdItems[j].ans).length;
+        r.textContent=`🎉 ${score}/${pvdItems.length} correct! ${score===pvdItems.length?'Oma Lu is SO impressed! 👵':'Review and try again — you\'re getting there!'}`;
+        r.style.color=score===pvdItems.length?'var(--lime)':'var(--coral)';
+        r.style.fontSize='1rem';
+        const rb=document.createElement('button');
+        rb.textContent='🔄 Reset Game';
+        rb.style.cssText='margin-left:14px;padding:6px 16px;background:var(--sky);color:white;border:none;border-radius:16px;font-family:Baloo 2,cursive;font-size:0.9rem;cursor:pointer;';
+        rb.onclick=function(){pvdAnswers={};buildPVD_reset();};
+        r.appendChild(rb);
+      }
+    }
+    btnP.onclick=()=>handleGuess('p');
+    btnD.onclick=()=>handleGuess('d');
+    row.appendChild(label);row.appendChild(btnP);row.appendChild(btnD);
+    wrap.appendChild(row);
+  });
+  document.getElementById('pvdResult').textContent='👇 For each statement, choose: is it a Prescriptive RULE or a Descriptive OBSERVATION?';
+  document.getElementById('pvdResult').style.cssText='margin-top:12px;font-weight:700;font-size:0.92rem;color:var(--navy);';
+})();
+function buildPVD_reset(){
+  const wrap=document.getElementById('pvdGame');
+  wrap.innerHTML='';
+  document.getElementById('pvdResult').textContent='👇 For each statement, choose: is it a Prescriptive RULE or a Descriptive OBSERVATION?';
+  document.getElementById('pvdResult').style.color='var(--navy)';
+  // re-run the builder
+  pvdItems.forEach((item,i)=>{
+    const row=document.createElement('div');
+    row.style.cssText='display:flex;align-items:center;gap:12px;background:#f8f8f8;border-radius:14px;padding:14px 16px;border:2px solid #eee;transition:border-color 0.3s;flex-wrap:wrap;';
+    row.id='pvd-row-'+i;
+    const label=document.createElement('span');
+    label.textContent=item.text;
+    label.style.cssText='flex:1;font-weight:700;font-size:0.93rem;min-width:180px;';
+    const btnP=document.createElement('button');
+    btnP.textContent='📏 Prescriptive';
+    btnP.style.cssText='padding:8px 16px;border-radius:20px;border:2px solid var(--rose);background:white;color:var(--rose);font-family:Quicksand,sans-serif;font-weight:800;font-size:0.82rem;cursor:pointer;transition:all 0.2s;white-space:nowrap;';
+    const btnD=document.createElement('button');
+    btnD.textContent='🔍 Descriptive';
+    btnD.style.cssText='padding:8px 16px;border-radius:20px;border:2px solid var(--lime);background:white;color:var(--navy);font-family:Quicksand,sans-serif;font-weight:800;font-size:0.82rem;cursor:pointer;transition:all 0.2s;white-space:nowrap;';
+    function handleGuess(guess){
+      if(pvdAnswers[i]!==undefined)return;
+      pvdAnswers[i]=guess;
+      btnP.disabled=true;btnD.disabled=true;
+      const correct=guess===item.ans;
+      if(correct){
+        row.style.borderColor=guess==='p'?'var(--rose)':'var(--lime)';
+        row.style.background=guess==='p'?'#fff0f5':'#f0fff8';
+        if(guess==='p'){btnP.style.background='var(--rose)';btnP.style.color='white';}
+        else{btnD.style.background='var(--lime)';btnD.style.color='var(--navy)';}
+        const tick=document.createElement('span');
+        tick.textContent='✅ Correct!';tick.style.cssText='font-weight:800;color:var(--lime);font-size:0.85rem;';
+        row.appendChild(tick);
+      } else {
+        row.style.borderColor='var(--coral)';row.style.background='#fff5f2';
+        if(guess==='p'){btnP.style.background='var(--coral)';btnP.style.color='white';}
+        else{btnD.style.background='var(--coral)';btnD.style.color='white';}
+        const hint=document.createElement('span');
+        hint.textContent='❌ It\'s '+(item.ans==='p'?'📏 Prescriptive':'🔍 Descriptive')+'!';
+        hint.style.cssText='font-weight:800;color:var(--coral);font-size:0.85rem;';
+        if(item.ans==='p'){btnP.style.background='var(--rose)';btnP.style.color='white';}
+        else{btnD.style.background='var(--lime)';btnD.style.color='var(--navy)';}
+        row.appendChild(hint);
+      }
+      const r=document.getElementById('pvdResult');
+      const done=Object.keys(pvdAnswers).length;
+      if(done===pvdItems.length){
+        const score=pvdItems.filter((_,j)=>pvdAnswers[j]===pvdItems[j].ans).length;
+        r.textContent=`🎉 ${score}/${pvdItems.length} correct! ${score===pvdItems.length?'Oma Lu is SO impressed! 👵':'Review and try again — you\'re getting there!'}`;
+        r.style.color=score===pvdItems.length?'var(--lime)':'var(--coral)';
+        const rb=document.createElement('button');
+        rb.textContent='🔄 Reset Game';
+        rb.style.cssText='margin-left:14px;padding:6px 16px;background:var(--sky);color:white;border:none;border-radius:16px;font-family:Baloo 2,cursive;font-size:0.9rem;cursor:pointer;';
+        rb.onclick=function(){pvdAnswers={};buildPVD_reset();};
+        r.appendChild(rb);
+      }
+    }
+    btnP.onclick=()=>handleGuess('p');
+    btnD.onclick=()=>handleGuess('d');
+    row.appendChild(label);row.appendChild(btnP);row.appendChild(btnD);
+    wrap.appendChild(row);
+  });
+}
+
+// ===== WORD CLASS GRID =====
+const wcData=[
+  {icon:'🏷️',name:'Noun',desc:'Person, place, thing or idea',color:'var(--rose)',eg:'teacher, London, love'},
+  {icon:'⚡',name:'Verb',desc:'Action, state or occurrence',color:'var(--sky)',eg:'run, be, think'},
+  {icon:'✨',name:'Adjective',desc:'Describes a noun',color:'var(--lilac)',eg:'big, happy, French'},
+  {icon:'💨',name:'Adverb',desc:'Modifies verb/adj/adverb',color:'var(--lime)',eg:'quickly, very, there'},
+  {icon:'👤',name:'Pronoun',desc:'Replaces a noun',color:'var(--coral)',eg:'she, them, whose'},
+  {icon:'📍',name:'Preposition',desc:'Shows relationship',color:'var(--gold)',eg:'in, on, because of'},
+  {icon:'🔗',name:'Conjunction',desc:'Connects words/clauses',color:'#888',eg:'and, but, because'},
+  {icon:'😮',name:'Interjection',desc:'Expresses emotion',color:'#FF69B4',eg:'oh!, ouch!, phew!'},
+];
+(function buildWC(){
+  const grid=document.getElementById('wcGrid');
+  if(!grid)return;
+  wcData.forEach(w=>{
+    const c=document.createElement('div');
+    c.className='wc-card';
+    c.style.borderBottom='4px solid '+w.color;
+    c.innerHTML=`<div class="wc-icon">${w.icon}</div><h4>${w.name}</h4><p>${w.desc}</p><p style="margin-top:6px;font-size:0.73rem;color:#999;font-style:italic;">${w.eg}</p>`;
+    c.onclick=function(){
+      this.style.transform=this.style.transform?'':'translateY(-8px) scale(1.04)';
+    };
+    grid.appendChild(c);
+  });
+})();
+
+// ===== OPEN/CLOSED SORT GAME =====
+const ocItems=[
+  {text:'Nouns',ans:'open'},{text:'Verbs',ans:'open'},
+  {text:'Adjectives',ans:'open'},{text:'Adverbs',ans:'open'},
+  {text:'Prepositions',ans:'closed'},{text:'Conjunctions',ans:'closed'},
+  {text:'Pronouns',ans:'closed'},{text:'Determiners',ans:'closed'},
+];
+// ===== DRAG-AND-DROP UTILITY (with ✕ to return) =====
+let dragItem=null;
+
+function makeDraggable(el){
+  el.draggable=true;
+  el.style.cursor='grab';
+  el.addEventListener('dragstart',function(e){
+    dragItem=el;
+    setTimeout(()=>el.style.opacity='0.35',0);
+    e.dataTransfer.effectAllowed='move';
+  });
+  el.addEventListener('dragend',function(){
+    el.style.opacity='1';
+    dragItem=null;
+    document.querySelectorAll('.sort-bin').forEach(b=>{b.style.borderColor='';b.style.background='';});
+  });
+  // Touch support
+  let tc=null, ox=0, oy=0;
+  el.addEventListener('touchstart',function(e){
+    dragItem=el;
+    const t=e.touches[0], r=el.getBoundingClientRect();
+    ox=t.clientX-r.left; oy=t.clientY-r.top;
+    tc=el.cloneNode(true);
+    tc.style.cssText=`position:fixed;z-index:9999;pointer-events:none;opacity:0.85;
+      left:${t.clientX-ox}px;top:${t.clientY-oy}px;width:${r.width}px;margin:0;`;
+    document.body.appendChild(tc);
+    el.style.opacity='0.3';
+  },{passive:true});
+  el.addEventListener('touchmove',function(e){
+    if(!tc)return;
+    const t=e.touches[0];
+    tc.style.left=(t.clientX-ox)+'px'; tc.style.top=(t.clientY-oy)+'px';
+    tc.style.display='none';
+    const under=document.elementFromPoint(t.clientX,t.clientY);
+    tc.style.display='';
+    document.querySelectorAll('.sort-bin').forEach(b=>{b.style.borderColor='';b.style.background='';});
+    const bin=under&&(under.classList.contains('sort-bin')?under:under.closest('.sort-bin'));
+    if(bin){bin.style.borderColor='var(--sky)';bin.style.background='#f0f8ff';}
+  },{passive:true});
+  el.addEventListener('touchend',function(e){
+    if(tc){tc.remove();tc=null;}
+    el.style.opacity='1';
+    document.querySelectorAll('.sort-bin').forEach(b=>{b.style.borderColor='';b.style.background='';});
+    const t=e.changedTouches[0];
+    const under=document.elementFromPoint(t.clientX,t.clientY);
+    const bin=under&&(under.classList.contains('sort-bin')?under:under.closest('.sort-bin'));
+    if(bin&&bin.dataset.bin) placeInBin(el, bin.dataset.bin, bin.dataset.game);
+    dragItem=null;
+  });
+}
+
+function setupBin(binEl, binId, gameId){
+  binEl.dataset.bin=binId; binEl.dataset.game=gameId;
+  binEl.addEventListener('dragover',function(e){
+    e.preventDefault();
+    this.style.borderColor='var(--sky)'; this.style.background='#f0f8ff';
+  });
+  binEl.addEventListener('dragleave',function(){
+    this.style.borderColor=''; this.style.background='';
+  });
+  binEl.addEventListener('drop',function(e){
+    e.preventDefault();
+    this.style.borderColor=''; this.style.background='';
+    if(dragItem) placeInBin(dragItem, binId, gameId);
+  });
+}
+
+// Place a chip into a bin and attach an ✕ to send it back to the pool
+function placeInBin(el, binId, gameId){
+  const pw=document.getElementById('pw-'+binId);
+  if(!pw||pw.contains(el))return; // already in this bin
+  const poolId=gameId==='oc'?'ocWords':'nounWords';
+  const pool=document.getElementById(poolId);
+  // Reset colour — user may see feedback only after all placed
+  el.style.background='var(--sky)'; el.style.color='white';
+  el.style.cursor='default';
+  el.draggable=false; // no more drag once placed
+  // Remove any existing ✕ if re-placing
+  const oldX=el.querySelector('.chip-x');
+  if(oldX)oldX.remove();
+  // Add ✕ button
+  const x=document.createElement('span');
+  x.className='chip-x';
+  x.innerHTML='&times;';
+  x.style.cssText='margin-left:7px;font-size:1rem;line-height:1;cursor:pointer;opacity:0.8;font-weight:900;';
+  x.title='Return to pool';
+  x.addEventListener('click',function(e){
+    e.stopPropagation();
+    // Strip ✕, reset style, re-enable drag, return to pool
+    x.remove();
+    el.style.background='var(--gold)'; el.style.color='var(--navy)';
+    el.style.cursor='grab'; el.draggable=true;
+    pool.appendChild(el);
+    const gfb=document.getElementById(gameId==='oc'?'ocFeedback':'nounFeedback');
+    gfb.textContent=''; gfb.style.color='var(--navy)';
+    updateGame(gameId);
+  });
+  el.appendChild(x);
+  pw.appendChild(el);
+  updateGame(gameId);
+}
+
+function updateGame(gameId){
+  if(gameId==='oc') checkOCState();
+  if(gameId==='noun') checkNounState();
+}
+
+// ===== OPEN/CLOSED GAME =====
+(function buildOC(){
+  const wrap=document.getElementById('ocWords');
+  if(!wrap)return;
+  ocItems.forEach((item,i)=>{
+    const el=document.createElement('div');
+    el.className='sort-word'; el.textContent=item.text;
+    el.dataset.idx=i; el.dataset.ans=item.ans; el.dataset.game='oc';
+    makeDraggable(el);
+    wrap.appendChild(el);
+  });
+  setupBin(document.getElementById('bin-open'),'open','oc');
+  setupBin(document.getElementById('bin-closed'),'closed','oc');
+  document.getElementById('ocFeedback').textContent='⬆️ Drag each word class into a bin. Hit ✕ to return it to the pool.';
+})();
+function checkOCState(){
+  const fb=document.getElementById('ocFeedback');
+  const poolEmpty=document.getElementById('ocWords').querySelectorAll('.sort-word').length===0;
+  if(!poolEmpty)return;
+  const inOpen=[...document.querySelectorAll('#pw-open .sort-word')];
+  const inClosed=[...document.querySelectorAll('#pw-closed .sort-word')];
+  const allCorrect=[...inOpen,...inClosed].every(el=>el.dataset.ans===(inOpen.includes(el)?'open':'closed'));
+  // Colour chips by correctness
+  [...inOpen,...inClosed].forEach(el=>{
+    const correct=el.dataset.ans===(inOpen.includes(el)?'open':'closed');
+    el.style.background=correct?'var(--lime)':'var(--coral)';
+    el.style.color=correct?'var(--navy)':'white';
+  });
+  if(allCorrect){
+    fb.textContent='🎉 Perfect! Open classes (Nouns, Verbs, Adj, Adv) grow. Closed classes (Prep, Conj, Pron, Det) stay fixed!';
+    fb.style.color='var(--lime)';
+  } else {
+    fb.textContent='❌ Some are in the wrong bin — tap ✕ on the red ones to move them!';
+    fb.style.color='var(--coral)';
+  }
+}
+
+// ===== NOUN TYPES =====
+const nounTypesData=[
+  {title:'Proper Noun',desc:'Specific names — always capitalised!',eg:'Adiaha, London, Caribbean',color:'var(--rose)'},
+  {title:'Common Noun',desc:'General categories of things',eg:'teacher, dog, city',color:'var(--coral)'},
+  {title:'Abstract Noun',desc:'Ideas, feelings, states — can\'t touch!',eg:'happiness, love, danger',color:'var(--lilac)'},
+  {title:'Concrete Noun',desc:'Physically exists — see, touch, taste!',eg:'tree, coffee, dog',color:'var(--lime)'},
+  {title:'Collective Noun',desc:'Names a group as one unit',eg:'family, jury, audience',color:'var(--sky)'},
+  {title:'Countable Noun',desc:'Can be counted — has plural',eg:'books, rivers, chairs',color:'var(--gold)'},
+  {title:'Uncountable Noun',desc:'Cannot be counted — no plural',eg:'milk, sugar, water',color:'#888'},
+];
+(function buildNT(){
+  const grid=document.getElementById('nounTypes');
+  if(!grid)return;
+  nounTypesData.forEach(n=>{
+    const d=document.createElement('div');
+    d.className='nt';d.style.borderTopColor=n.color;
+    d.innerHTML=`<h4>${n.title}</h4><p>${n.desc}</p><p style="margin-top:5px;font-style:italic;font-size:0.77rem;color:#666;">e.g. ${n.eg}</p>`;
+    grid.appendChild(d);
+  });
+})();
+
+// ===== NOUN SORT GAME =====
+const nounSortItems=[
+  {text:'tree',ans:'concrete'},{text:'happiness',ans:'abstract'},
+  {text:'love',ans:'abstract'},{text:'dog',ans:'concrete'},
+  {text:'anger',ans:'abstract'},{text:'coffee',ans:'concrete'},
+  {text:'time',ans:'abstract'},{text:'stone',ans:'concrete'},
+];
+(function buildNounSort(){
+  const wrap=document.getElementById('nounWords');
+  if(!wrap)return;
+  nounSortItems.forEach((item,i)=>{
+    const el=document.createElement('div');
+    el.className='sort-word'; el.textContent=item.text;
+    el.dataset.idx=i; el.dataset.ans=item.ans; el.dataset.game='noun';
+    makeDraggable(el);
+    wrap.appendChild(el);
+  });
+  setupBin(document.getElementById('bin-concrete'),'concrete','noun');
+  setupBin(document.getElementById('bin-abstract'),'abstract','noun');
+  document.getElementById('nounFeedback').textContent='⬆️ Drag each word into a bin. Hit ✕ to return it to the pool.';
+})();
+function checkNounState(){
+  const fb=document.getElementById('nounFeedback');
+  const poolEmpty=document.getElementById('nounWords').querySelectorAll('.sort-word').length===0;
+  if(!poolEmpty)return;
+  const inC=[...document.querySelectorAll('#pw-concrete .sort-word')];
+  const inA=[...document.querySelectorAll('#pw-abstract .sort-word')];
+  const allOk=[...inC,...inA].every(el=>el.dataset.ans===(inC.includes(el)?'concrete':'abstract'));
+  [...inC,...inA].forEach(el=>{
+    const ok=el.dataset.ans===(inC.includes(el)?'concrete':'abstract');
+    el.style.background=ok?'var(--lime)':'var(--coral)';
+    el.style.color=ok?'var(--navy)':'white';
+  });
+  if(allOk){
+    fb.textContent='🌟 Perfect! Oma Lu is doing her praise dance! Concrete = can touch. Abstract = ideas/feelings!';
+    fb.style.color='var(--lime)';
+  } else {
+    fb.textContent='❌ Some words are in the wrong bin — tap ✕ on the red ones to move them!';
+    fb.style.color='var(--coral)';
+  }
+}
+
+// ===== ADJECTIVE FLIP CARDS =====
+const adjFlipData=[
+  {icon:'🎨',front:'Descriptive',back:'States a quality\ne.g. "brown dog"\n"fluffy cat"'},
+  {icon:'🌍',front:'Proper',back:'From a proper noun\ne.g. "French class"\n"Japanese car"'},
+  {icon:'🔒',front:'Limiting',back:'Restricts meaning\ne.g. "that car"\n"this room"'},
+  {icon:'❓',front:'Interrogative',back:'Asks a question\ne.g. "Whose book?"\n"Which car?"'},
+  {icon:'〰️',front:'Coordinate',back:'Two+ adj. with comma\ne.g. "cold, rainy day"\n"bright, shiny car"'},
+  {icon:'🔗',front:'Compound',back:'Two+ words as unit\ne.g. "nineteenth-century"\n"well-known"'},
+];
+buildFlips('adjFlips',adjFlipData);
+
+// ===== ADVERB FLIP CARDS =====
+const advFlipData=[
+  {icon:'🏃',front:'Manner',back:'HOW action is done\ne.g. "She sang loudly"\n"He walked slowly"'},
+  {icon:'⏰',front:'Time',back:'WHEN action happens\ne.g. "Give it back, now!"\n"John rarely calls"'},
+  {icon:'📍',front:'Place',back:'WHERE action happens\ne.g. "Put the box there"\n"I\'ve left it somewhere"'},
+  {icon:'➕',front:'Additive',back:'Adds items together\ne.g. "also, too"\n"She also came"'},
+  {icon:'🎯',front:'Exclusive',back:'Excludes other options\ne.g. "just, solely, alone"\n"Just do it!"'},
+  {icon:'🔍',front:'Wh-Adverbs',back:'When, where, why, how\ne.g. "Where did you go?"\n"Why did he leave?"'},
+];
+buildFlips('advFlips',advFlipData);
+
+// ===== PRONOUN FLIP CARDS =====
+const pronounFlipData=[
+  {icon:'👤',front:'Personal',back:'I, you, he, she, it, we, they\nReplace specific nouns'},
+  {icon:'♾️',front:'Indefinite',back:'Don\'t refer to specific person\nanother, everyone, nobody, some'},
+  {icon:'👆',front:'Demonstrative',back:'This, that, these, those\nPoints to near or far'},
+  {icon:'❓',front:'Interrogative',back:'Who, whom, whose, which, what\nUsed to ask questions'},
+  {icon:'🪞',front:'Reflexive',back:'Myself, yourself, herself...\nAction done TO the subject'},
+  {icon:'💪',front:'Intensive',back:'Myself, yourself, herself...\nEMPHASISES — can be removed!'},
+];
+buildFlips('pronounFlips',pronounFlipData);
+
+// ===== PHRASE TYPE FLIP CARDS =====
+const phraseFlipData=[
+  {icon:'🏷️',front:'Noun Phrase (NP)',back:'Head = NOUN\n"the very happy mothers"\n"John" (single word!)'},
+  {icon:'⚡',front:'Verb Phrase (VP)',back:'Head = VERB\n"has never looked"\n"might have jumped"'},
+  {icon:'✨',front:'Adjective Phrase (AdjP)',back:'Head = ADJECTIVE\n"very old"\n"afraid to move"\n"fully aware of..."'},
+  {icon:'💨',front:'Adverb Phrase (AdvP)',back:'Head = ADVERB\n"quite reluctantly"\n"extremely clumsily"'},
+  {icon:'📍',front:'Prep. Phrase (PP)',back:'Head = PREPOSITION\n"on the waterfront"\n"beyond the horizon"'},
+];
+buildFlips('phraseFlips',phraseFlipData);
+
+function buildFlips(containerId, data){
+  const grid=document.getElementById(containerId);
+  if(!grid)return;
+  data.forEach(item=>{
+    const card=document.createElement('div');card.className='flip-card';
+    card.innerHTML=`<div class="flip-inner"><div class="flip-front"><span class="fi">${item.icon}</span>${item.front}</div><div class="flip-back">${item.back.replace(/\n/g,'<br>')}</div></div>`;
+    card.onclick=function(){this.classList.toggle('flipped');};
+    grid.appendChild(card);
+  });
+}
+
+// ===== SENTENCE BUILDER =====
+const sbData={
+  words:['The','happy','students','very','quickly','finished','their','homework'],
+  slots:['Det','Adj','N','Adv','V','Det','N'],
+  correct:['The','happy','students','quickly','finished','their','homework'],
+  labels:['Determiner','Adjective','Noun','Adverb','Verb','Determiner','Noun']
+};
+let sbFilled=[];let sbUsed={};
+(function buildSB(){
+  const wrap=document.getElementById('sbGame');
+  if(!wrap)return;
+  let html='<div class="sb-sentence" id="sbSentence">';
+  sbData.correct.forEach((_,i)=>{
+    html+=`<div class="sb-slot" id="slot${i}" data-idx="${i}">${sbData.labels[i]}</div>`;
+  });
+  html+='</div>';
+  html+='<div class="sb-pieces">';
+  sbData.words.forEach((w,i)=>{
+    html+=`<span class="sb-piece" data-word="${w}" data-idx="${i}" onclick="sbClick(this)">${w}</span>`;
+  });
+  html+='</div>';
+  html+='<div id="sbFeedback" style="font-weight:700;font-size:0.9rem;"></div>';
+  html+='<button onclick="sbReset()" style="margin-top:10px;background:var(--sky);color:white;border:none;padding:8px 20px;border-radius:16px;font-family:Baloo 2,cursive;cursor:pointer;">🔄 Reset</button>';
+  wrap.innerHTML=html;
+  sbFilled=new Array(sbData.correct.length).fill(null);
+})();
+let sbSelectedPiece=null;
+function sbClick(piece){
+  if(piece.classList.contains('used'))return;
+  if(sbSelectedPiece) sbSelectedPiece.style.outline='';
+  sbSelectedPiece=piece;piece.style.outline='3px solid var(--sky)';
+}
+document.addEventListener('click',function(e){
+  if(e.target.classList.contains('sb-slot')&&sbSelectedPiece){
+    const idx=parseInt(e.target.dataset.idx);
+    if(sbFilled[idx])return;
+    const word=sbSelectedPiece.dataset.word;
+    const correct=sbData.correct[idx];
+    if(word===correct){
+      e.target.textContent=word;e.target.classList.add('filled');
+      sbSelectedPiece.classList.add('used');sbFilled[idx]=word;
+      sbSelectedPiece.style.outline='';sbSelectedPiece=null;
+      if(sbFilled.every(Boolean)){
+        document.getElementById('sbFeedback').textContent='🌟 Perfect sentence! Teacher Keimon rocks grammar!';
+        document.getElementById('sbFeedback').style.color='var(--lime)';
+      }
+    } else {
+      e.target.classList.add('wrong');setTimeout(()=>e.target.classList.remove('wrong'),500);
+      document.getElementById('sbFeedback').textContent='❌ Not quite — try a different slot!';
+      document.getElementById('sbFeedback').style.color='var(--coral)';
+      sbSelectedPiece.style.outline='';sbSelectedPiece=null;
+    }
+  }
+});
+function sbReset(){
+  document.querySelectorAll('.sb-slot').forEach((s,i)=>{s.textContent=sbData.labels[i];s.classList.remove('filled','wrong');});
+  document.querySelectorAll('.sb-piece').forEach(p=>p.classList.remove('used'));
+  sbFilled=new Array(sbData.correct.length).fill(null);
+  document.getElementById('sbFeedback').textContent='';
+  if(sbSelectedPiece){sbSelectedPiece.style.outline='';sbSelectedPiece=null;}
+}
+
+// ===== QUIZ ENGINE =====
+let ans={};let matchGroups={};
+function mc(btn,q,r){
+  if(ans[q]!==undefined)return;
+  const blk=document.getElementById('qb'+q);
+  const fb=document.getElementById('fb'+q);
+  blk.querySelectorAll('.mco').forEach(b=>b.disabled=true);
+  if(r==='c'){btn.classList.add('sc');ans[q]=true;blk.classList.add('correct');fb.className='qfb c';fb.innerHTML=qFB(q,true);}
+  else{btn.classList.add('sw');ans[q]=false;blk.classList.add('incorrect');blk.querySelectorAll('.mco').forEach(b=>{if(b.getAttribute('onclick').includes("'c'"))b.classList.add('show-c');});fb.className='qfb w';fb.innerHTML=qFB(q,false);}
+  prog();
+}
+function tf(btn,q,isC){
+  if(ans[q]!==undefined)return;
+  const blk=document.getElementById('qb'+q);const fb=document.getElementById('fb'+q);
+  blk.querySelectorAll('.tfo').forEach(b=>b.disabled=true);
+  if(isC){btn.classList.add('sc');ans[q]=true;blk.classList.add('correct');fb.className='qfb c';fb.innerHTML=qFB(q,true);}
+  else{btn.classList.add('sw');ans[q]=false;blk.classList.add('incorrect');fb.className='qfb w';fb.innerHTML=qFB(q,false);}
+  prog();
+}
+function fill20(){
+  const a=document.getElementById('f20a').value,b=document.getElementById('f20b').value;
+  if(!a||!b)return;if(ans[20]!==undefined)return;
+  const fa=document.getElementById('f20a'),fb20=document.getElementById('f20b');
+  const blk=document.getElementById('qb20'),fb=document.getElementById('fb20');
+  if(a==='c'&&b==='c'){ans[20]=true;fa.className='fill-sel c';fb20.className='fill-sel c';blk.classList.add('correct');fb.className='qfb c';fb.innerHTML=qFB(20,true);}
+  else{ans[20]=false;fa.className='fill-sel w';fb20.className='fill-sel w';blk.classList.add('incorrect');fb.className='qfb w';fb.innerHTML=qFB(20,false);}
+  fa.disabled=true;fb20.disabled=true;prog();
+}
+function fill29(){
+  const a=document.getElementById('f29a').value,b=document.getElementById('f29b').value;
+  if(!a||!b)return;if(ans[29]!==undefined)return;
+  const fa=document.getElementById('f29a'),fb29=document.getElementById('f29b');
+  const blk=document.getElementById('qb29'),fb=document.getElementById('fb29');
+  if(a==='c'&&b==='c'){ans[29]=true;fa.className='fill-sel c';fb29.className='fill-sel c';blk.classList.add('correct');fb.className='qfb c';fb.innerHTML=qFB(29,true);}
+  else{ans[29]=false;fa.className='fill-sel w';fb29.className='fill-sel w';blk.classList.add('incorrect');fb.className='qfb w';fb.innerHTML=qFB(29,false);}
+  fa.disabled=true;fb29.disabled=true;prog();
+}
+function doMatch(item){
+  const isL=item.classList.contains('left-item');
+  if(item.classList.contains('matched'))return;
+  const blk=item.closest('.qb');const qId=blk.id;
+  if(!matchGroups[qId])matchGroups[qId]={left:null,right:null,count:0,total:blk.querySelectorAll('.left-item').length};
+  const g=matchGroups[qId];
+  if(isL){if(g.left)g.left.classList.remove('sel-l');g.left=item;item.classList.add('sel-l');}
+  else g.right=item;
+  if(g.left&&g.right){
+    if(g.left.dataset.p===g.right.dataset.p){
+      g.left.classList.remove('sel-l');g.left.classList.add('matched');g.right.classList.add('matched');g.count++;
+    } else {
+      g.left.classList.remove('sel-l');g.left.classList.add('wrong');g.right.classList.add('wrong');
+      setTimeout(()=>{g.left.classList.remove('wrong');g.right.classList.remove('wrong');},600);
+    }
+    g.left=null;g.right=null;
+    if(g.count===g.total){
+      const qNum=parseInt(qId.replace('qb',''));
+      ans[qNum]=true;const blkEl=document.getElementById(qId);blkEl.classList.add('correct');
+      const fb=document.getElementById('fb'+qNum);fb.className='qfb c';fb.innerHTML=qFB(qNum,true);
+      prog();
+    }
+  }
+}
+function prog(){
+  const done=Object.keys(ans).length;
+  document.getElementById('progBar').style.width=(done/35*100)+'%';
+}
+function qFB(q,c){
+  const m={
+    1:[`✅ Descriptive grammar observes and describes how language IS used — like a journalist, not a judge!`,`Descriptive grammar describes usage. PRESCRIPTIVE grammar prescribes rules. Think doctor's prescription = prescriptive!`],
+    2:[`✅ FALSE! Every dialect and language has grammar — its OWN system of rules. Creole, Patois, Swahili all have grammar. No dialect is "wrong"!`,`This is FALSE — all languages and dialects have grammar!`],
+    3:[`✅ Words are at the bottom of the hierarchy. Words → Phrases → Clauses → Sentences (bottom to top)!`,`Words are the bricks at the bottom! Sentences are at the very top.`],
+    4:[`✅ Prescriptive — like a doctor's prescription telling you what to do AND what to avoid. "Don't split infinitives!" is prescriptive.`,`Prescriptive grammar PRESCRIBES rules — like a prescription. Descriptive DESCRIBES what people say.`],
+    5:[`✅ FALSE! Many words belong to MORE than one class. "Cook" can be a verb OR noun. "Fast" can be adjective OR adverb. Context is everything!`,`FALSE — a word like "cook", "fast" or "light" can belong to multiple classes depending on how it's used.`],
+    6:[`✅ Noun! The -ness suffix is a key morphological marker for nouns. happiness, darkness, kindness — all nouns!`,`Words ending in -ness are typically NOUNS. This is the FORM/morphological criterion at work!`],
+    7:[`✅ Closed class! Prepositions, conjunctions, pronouns and determiners are closed — we never invent new ones! Open classes (nouns, verbs, adjectives, adverbs) grow constantly.`,`Closed word classes are FIXED — no new members added. Open classes keep growing with new words!`],
+    8:[`✅ TRUE! Proper nouns name SPECIFIC people and places and are always capitalised: Adiaha, London, Caribbean are all proper nouns.`,`TRUE — London, Adiaha, Caribbean are all specific names = proper nouns, always capitalised.`],
+    9:[`✅ Collective noun! Family, jury, audience, team — single words that name a GROUP. They usually take a singular verb: "The family was at the table."`,`Collective nouns name groups: family, jury, audience, team. Not abstract (you can see a family!)`],
+    10:[`✅ Milk is uncountable — you can't say "two milks"! Books, rivers, and chairs are all countable (can be pluralised).`,`Milk is uncountable — no plural form. Book→books, river→rivers, chair→chairs are all countable!`],
+    11:[`🎉 All matched! happiness=Abstract, tree=Concrete, audience=Collective, Keimon=Proper. Each noun type has its own character!`,`Abstract=happiness (can't touch!). Concrete=tree (can touch!). Collective=audience (a group!). Proper=Keimon (specific name!)`],
+    12:[`✅ Descriptive adjective — it DESCRIBES a quality (colour, size, texture) of the noun. "brown dog", "fluffy cat", "big house" are all descriptive.`,`DESCRIPTIVE adjectives state a QUALITY. Limiting adjectives restrict/specify (this, that, three). Proper adjectives come from proper nouns (French, Japanese).`],
+    13:[`✅ TRUE! Compound adjectives use a hyphen BEFORE the noun. "nineteenth-century literature" (before noun) but "literature from the nineteenth century" (after noun — no hyphen)!`,`TRUE — hyphen with compound adjective BEFORE the noun. No hyphen when it comes AFTER the noun.`],
+    14:[`✅ Size → Age → Colour → Origin → Material is the order! "small old red Italian wooden" follows the adjective order rules perfectly.`,`Adjective order: Size → Age → Colour → Origin → Material. "small old red Italian wooden" is correct!`],
+    15:[`✅ "Quickly" modifies the VERB "ran" — it tells us HOW he ran. Manner adverb modifying a verb!`,`"Quickly" tells us HOW he ran → modifies the VERB. If it told us HOW happy, it'd modify an adjective.`],
+    16:[`✅ TRUE! Manner (how), Time (when), and Place (where) adverbs are the three Circumstantial Adverbs — they describe the circumstances of an action.`,`TRUE — Manner, Time, and Place adverbs are collectively called Circumstantial Adverbs.`],
+    17:[`🎉 All matched! Manner=sang loudly, Time=give it back now, Place=put it there, Degree=extremely well!`,`Manner=HOW(loudly). Time=WHEN(now). Place=WHERE(there). Degree=TO WHAT EXTENT(extremely).`],
+    18:[`✅ Subordinating conjunctions! Because, since, although, if, unless all connect a DEPENDENT clause to a MAIN clause — showing relationship between them.`,`These are SUBORDINATING conjunctions. Coordinating conjunctions (and, but, or) connect EQUAL elements.`],
+    19:[`✅ FALSE! Interjections (ouch, oh, phew) have NO grammatical link to the sentence structure — they're emotional add-ons that stand alone!`,`FALSE — interjections have NO grammatical connection to the sentence. They're emotional exclamations!`],
+    20:[`✅ "There is a fly in my coffee" uses EXISTENTIAL there — it announces the existence of something, NOT pointing to a location!`,`Existential 'there' announces existence (There IS a fly). Adverb 'there' points to a place (Park it THERE).`],
+    21:[`✅ First person! I/me/my/we/us/our — all refer to the SPEAKER(S). Second person = you. Third person = he/she/it/they.`,`First person = the speaker (I, we). Second person = spoken to (you). Third person = spoken about (he/she/they).`],
+    22:[`✅ FALSE! REFLEXIVE pronouns CANNOT be removed — the sentence loses meaning without them. It's the INTENSIVE pronoun that can be removed!`,`FALSE — reflexive pronouns are ESSENTIAL. Remove "herself" from "Anna bought herself a dress" and you don't know WHO she bought it for!`],
+    23:[`✅ WHOM! Geron's trick: if HIM fits (object) → use WHOM. "You met HIM" works ✅ → "Whom did you meet?" WHO is for subjects (HE fits).`,`HIM sounds right → WHOM. Both end in M! WHO is for subjects (HE sounds right).`],
+    24:[`🎉 Perfect! NP="the happy students" (noun head). VP="has never looked" (verb head). AdjP="very puzzled" (adjective head). PP="on the waterfront" (preposition head)!`,`Match head word to phrase type! NP→noun head. VP→verb head. AdjP→adjective head. PP→preposition head.`],
+    25:[`✅ "Eager" is a MODIFIER — it's optional extra description for the noun "fans." Modifiers add meaning but aren't grammatically required by the head.`,`MODIFIER — "eager" adds information to the noun "fans" but isn't required. Remove it: "fans" still works fine!`],
+    26:[`✅ TRUE! A phrase traditionally has NO subject+verb combination. When you have both subject AND verb together, that's a CLAUSE, not just a phrase.`,`TRUE — a phrase lacks the subject+verb combination. Subject+verb = clause!`],
+    27:[`✅ Have (auxiliary) + looked (past participle) = HAVE + PAST PARTICIPLE structure in the VP. "has never looked" — the auxiliary 'has' + main verb 'looked'.`,`VP structure: AUXILIARY + MAIN VERB. "has never looked" = have (aux) + looked (past participle).`],
+    28:[`✅ NUMERAL! "Seven" is a numeral acting as a pre-modifier in the NP "seven boxes." It answers "how many?"`,`"Seven" is a NUMERAL pre-modifier. Numbers (cardinal) like seven, three, one function as NP pre-modifiers.`],
+    29:[`✅ AdvP head = ADVERB (e.g. "quite reluctantly"). PP = preposition + NP (e.g. "on [the waterfront]").`,`AdvP must have an ADVERB as head. PP = preposition + NP (noun phrase as complement).`],
+    30:[`✅ FALSE! CATEGORY tells us WHAT type a word is. FUNCTION is its ROLE in a sentence — and that changes with context! "The plates" can be subject OR object.`,`FALSE — category is fixed, but FUNCTION changes with context. "The plates" = subject in one sentence, object in another!`],
+    31:[`✅ Standalone possessive pronouns (mine, yours, hers, ours, theirs) REPLACE nouns and stand alone. "The soup is hers" — 'hers' stands alone, replacing 'Oma Lu's soup'.`,`Standalone possessives = mine, yours, his, hers, ours, theirs — they replace nouns. Modifier possessives (my, your, her) go BEFORE nouns.`],
+    32:[`✅ "Most friendly" DIRECTLY MODIFIES the noun "lions" — it's a pre-nominal modifier. AdjPs can also complement subject NPs ("she seems puzzled") or act as object complements.`,`AdjPs have 3 functions: (1) modify nouns directly (2) complement subject NPs (3) object complements. Here it's directly modifying the noun.`],
+    33:[`✅ FALSE! Nouns are an OPEN class — new nouns are added all the time! Internet, selfie, podcast, COVID are all brand new nouns. Only CLOSED classes stay fixed.`,`FALSE — nouns are OPEN class! Constantly growing. Prepositions, pronouns, conjunctions are the closed classes.`],
+    34:[`🎉 All matched! because=Cause/Reason, although=Contrast, if=Condition, when=Time! These subordinators show the RELATIONSHIP between the clauses.`,`because=Cause. although=Contrast/Concession. if=Condition. when=Time. Subordinators signal the relationship!`],
+    35:[`✅ Gradience describes the FUZZY, OVERLAPPING boundaries between word classes. Many words share characteristics with multiple classes — the lines aren't always clear!`,`Gradience = fuzzy boundaries between classes. Words can overlap categories. "Cook" can be noun or verb!`],
+  };
+  const r=m[q];
+  return r?(c?r[0]:r[1]):(c?'✅ Correct!':'❌ Not quite — review that section!');
+}
+function submitQ(){
+  let score=Object.values(ans).filter(v=>v===true).length;
+  document.getElementById('scoreNum').textContent=score;
+  let msg='',emoji='';
+  if(score>=32){msg="OUTSTANDING! Adiaha is screaming with pride! Teacher Keimon is a Grammar Queen! 👑";emoji="🏆";}
+  else if(score>=25){msg="Excellent! Oma Lu is doing her praise dance again! You know your grammar! 🎉";emoji="🌟";}
+  else if(score>=18){msg="Great effort! Shamar says 'Almost there, Teacher Keimon!' Review a few sections! 💪";emoji="💪";}
+  else if(score>=10){msg="Good start! Blake and Logan believe in you — review and try again! 📚";emoji="🌈";}
+  else{msg="Every expert starts somewhere! Aviana and Janae are cheering you on — go review and come back! ❤️";emoji="💛";}
+  document.getElementById('scoreMsg').textContent=emoji+' '+msg;
+  document.getElementById('scoreBoard').style.display='block';
+  document.getElementById('scoreBoard').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function retryQ(){
+  ans={};matchGroups={};prog();
+  document.querySelectorAll('.qb').forEach(b=>{b.className='qb';});
+  document.querySelectorAll('.mco').forEach(b=>{b.className='mco';b.disabled=false;});
+  document.querySelectorAll('.tfo').forEach(b=>{b.className='tfo '+(b.classList.contains('tc')?'tc':'fc');b.disabled=false;});
+  document.querySelectorAll('.qfb').forEach(f=>{f.className='qfb';f.innerHTML='';});
+  document.querySelectorAll('.mi').forEach(m=>{m.className='mi '+(m.classList.contains('left-item')?'left-item':'right-item');});
+  ['f20a','f20b','f29a','f29b'].forEach(id=>{const el=document.getElementById(id);if(el){el.value='';el.className='fill-sel';el.disabled=false;}});
+  document.getElementById('scoreBoard').style.display='none';
+  document.querySelector('.quiz-wrap').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// Trigger hierarchy animation on page load if hierarchy section is active
+document.addEventListener('DOMContentLoaded', function(){
+  if(document.getElementById('hierarchy').classList.contains('active')){
+    setTimeout(animateHierarchy,400);
+  }
+});
+</script>
+</body>
+</html>
